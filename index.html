@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Soluções FEBRAMAT & Mercado Pago</title>
+<meta name="description" content="Portal centralizado da parceria FEBRAMAT & Mercado Pago: canais de suporte, condições financeiras, SLA, documentos e central de conhecimento.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --navy:#0F172A; --navy2:#002B5B; --navy3:#1E293B;
+  --green:#10B981; --green-d:#059669;
+  --blue:#009EE3; --blue-d:#0077B6; --yellow:#FFE600;
+  --ink:#0F172A; --muted:#64748B; --line:#E2E8F0; --bg:#F8FAFC; --card:#FFFFFF;
+  --radius:20px; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+button{font-family:inherit;cursor:pointer}
+body.locked{overflow:hidden}
+
+/* ===== MODAL ===== */
+
+/* ===== MODAL ===== */
+.gate{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gate.hide{display:none}
+.gate-box{background:#fff;max-width:620px;width:100%;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);max-height:92vh;display:flex;flex-direction:column}
+.gate-top{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:26px 30px;position:relative}
+.gate-top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--green),var(--blue),var(--yellow))}
+.gate-top h2{font-size:22px;font-weight:800;display:flex;gap:12px;align-items:center}
+.gate-top p{color:#CBD5E1;font-size:14px;margin-top:6px}
+.gate-body{padding:24px 30px;overflow:auto}
+.gate-body .resume{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:#334155;margin-bottom:16px}
+.gate-body ol{list-style:none;counter-reset:g;display:grid;gap:12px}
+.gate-body li{counter-increment:g;display:flex;gap:12px;font-size:14.5px;color:#334155}
+.gate-body li:before{content:counter(g);flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy2);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.gate-check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;color:#334155;cursor:pointer}
+.gate-check input{margin-top:4px;width:18px;height:18px;accent-color:var(--green)}
+.gate-foot{padding:18px 30px 26px}
+.btn-gate{width:100%;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:800;background:var(--green);color:#fff;display:flex;gap:10px;justify-content:center;align-items:center;transition:.2s}
+.btn-gate:disabled{background:#CBD5E1;cursor:not-allowed}
+.btn-gate:not(:disabled):hover{background:var(--green-d)}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.menu{display:flex;gap:2px;list-style:none}
+.menu a{color:#CBD5E1;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:10px;transition:.2s;white-space:nowrap}
+.menu a:hover,.menu a.on{color:#fff;background:rgba(255,255,255,.08)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:22px}
+
+/* ===== HERO ===== */
+.hero{background:radial-gradient(1100px 500px at 85% -10%,rgba(0,158,227,.35),transparent 60%),radial-gradient(800px 400px at 0% 110%,rgba(16,185,129,.25),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:80px 0 110px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--green),var(--blue),var(--yellow))}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:50px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.45);color:#6EE7B7;font-weight:700;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.pill .live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:900;letter-spacing:-1.5px;margin:22px 0 18px}
+.hero h1 span{background:linear-gradient(90deg,#38BDF8,var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:#CBD5E1;max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:14px 22px;border-radius:14px;transition:.2s;border:0}
+.btn-y{background:var(--yellow);color:var(--navy2)}.btn-y:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(255,230,0,.6)}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:var(--blue-d);transform:translateY(-2px)}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green-d);transform:translateY(-2px)}
+.btn-o{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}.btn-o:hover{background:rgba(255,255,255,.15)}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:26px;backdrop-filter:blur(6px)}
+.hero-card h3{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#94A3B8;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:rgba(15,23,42,.45);border-radius:16px;padding:16px}
+.kpi b{display:block;font-size:28px;font-weight:900;letter-spacing:-1px;color:#fff;line-height:1.1}
+.kpi span{font-size:12.5px;color:#94A3B8}
+.kpi.hl b{color:var(--yellow)}
+.kpi.gr b{color:#34D399}
+
+/* ===== SECTIONS ===== */
+section.sec{padding:84px 0}
+section.alt{background:#fff}
+section.dark{background:var(--navy);color:#fff}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:38px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue)}
+.dark .eyebrow{color:#38BDF8}
+.sec-head h2{font-size:clamp(28px,3.5vw,40px);font-weight:900;letter-spacing:-1px;line-height:1.1;margin-top:8px}
+.sec-head p{color:var(--muted);max-width:640px;margin-top:10px;font-size:16.5px}
+.dark .sec-head p{color:#94A3B8}
+.access{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.access.r{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.access.s{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.dark .access.r{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.35);color:#FCA5A5}
+
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s;position:relative}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.dark .card{background:var(--navy3);border-color:rgba(255,255,255,.08)}
+.ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.ic-b{background:#E0F2FE;color:var(--blue-d)}.ic-g{background:#D1FAE5;color:var(--green-d)}.ic-y{background:#FEF9C3;color:#A16207}.ic-n{background:#E2E8F0;color:var(--navy2)}.ic-r{background:#FEE2E2;color:#B91C1C}
+.card h3{font-size:19px;font-weight:800;letter-spacing:-.3px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14.5px}
+.dark .card p{color:#94A3B8}
+.tag-new{position:absolute;top:18px;right:18px;background:var(--yellow);color:var(--navy2);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+
+/* overview hub */
+.hub a.card{display:flex;flex-direction:column}
+.hub .go{margin-top:auto;padding-top:14px;font-weight:700;font-size:14px;color:var(--blue-d);display:flex;align-items:center;gap:8px}
+.hub .access{align-self:flex-start;margin-bottom:12px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.flow div{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border-radius:18px;padding:20px;position:relative}
+.flow div b{display:block;font-size:15px;margin:6px 0 4px}
+.flow div small{color:#94A3B8;font-size:13px;line-height:1.45;display:block}
+.flow div i{color:var(--yellow);font-size:20px}
+.flow div:not(:last-child):after{content:"\f054";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;z-index:2}
+
+/* executive */
+.exec{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:stretch}
+.exec-card{background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;border-radius:24px;padding:32px;position:relative;overflow:hidden}
+.exec-card:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(0,158,227,.25)}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--yellow);color:var(--navy2);font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;position:relative}
+.exec-card h3{font-size:28px;font-weight:900;letter-spacing:-.5px}
+.exec-card .role{color:#7DD3FC;font-weight:600;margin-bottom:22px}
+.contact-list{display:grid;gap:10px;position:relative}
+.contact-list a{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 16px;font-weight:600;transition:.2s;word-break:break-all}
+.contact-list a:hover{background:rgba(255,255,255,.14)}
+.contact-list i{width:22px;text-align:center;color:var(--yellow)}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.step .n{flex:0 0 40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:15.5px}
+.step small{color:var(--muted);font-size:13.5px;display:block;line-height:1.5}
+.cc{margin-top:14px;background:#FFFBEB;border:1px dashed #F59E0B;border-radius:16px;padding:16px 18px;font-size:14px;color:#78350F}
+.ccl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ccp{display:block;background:#fff;border:1px solid #FDE68A;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.4}
+.ccp b{display:inline!important;font-size:13px}
+.ccp a{color:#0369A1;word-break:break-all}
+.cc code{background:#fff;border:1px solid #FDE68A;padding:2px 8px;border-radius:8px;font-size:13px;display:inline-block;margin:3px 4px 0 0}
+
+/* channels */
+.ch .lines{display:grid;gap:8px;margin-top:16px}
+.ch .lines a,.ch .lines span{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);transition:.2s;color:var(--ink)}
+.ch .lines a:hover{border-color:var(--blue);color:var(--blue-d)}
+.ch .lines i{color:var(--blue);width:18px;text-align:center}
+.ch ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.ch ul li{font-size:14px;color:#475569;display:flex;gap:8px}
+.ch ul li:before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;color:var(--green);font-size:12px;margin-top:4px}
+.hours{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--muted);margin-top:10px}
+
+/* conditions */
+.tabs{display:inline-flex;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.tabs button{background:none;border:0;color:#CBD5E1;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px}
+.tabs button.on{background:var(--yellow);color:var(--navy2)}
+.rate-wrap{background:#fff;color:var(--ink);border-radius:22px;padding:22px;margin-top:20px;overflow:auto}
+table.rates{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+.rates th,.rates td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.rates thead th{background:var(--navy);color:#fff;font-weight:700;position:sticky;top:0}
+.rates thead th:first-child{border-radius:12px 0 0 0;text-align:left}.rates thead th:last-child{border-radius:0 12px 0 0}
+.rates tbody th{text-align:left;font-weight:700;background:#F8FAFC}
+.rates tbody tr:hover td{background:#F0F9FF}
+.rates td.na{color:#94A3B8;font-size:12px}
+.rates tr.deb th,.rates tr.deb td{background:#ECFDF5}
+.rate-note{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:#334155}
+.chip.y{background:var(--yellow);border-color:var(--yellow);color:var(--navy2)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.tool{background:var(--navy3);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px}
+.tool h3{font-size:19px;font-weight:800;display:flex;gap:10px;align-items:center}
+.tool > p{color:#94A3B8;font-size:14px;margin:6px 0 18px}
+.f{display:grid;gap:12px}
+.f2{grid-template-columns:1fr 1fr}
+.f label{font-size:12.5px;font-weight:700;color:#CBD5E1;display:block;margin-bottom:6px}
+.f input,.f select{width:100%;background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;color:#fff;font-size:15px;font-family:inherit}
+.f input:focus,.f select:focus{outline:2px solid var(--blue);border-color:transparent}
+.out{margin-top:18px;background:rgba(15,23,42,.6);border-radius:16px;padding:18px;display:grid;gap:8px}
+.out .row{display:flex;justify-content:space-between;font-size:14px;color:#CBD5E1}
+.out .row b{color:#fff}
+.out .big{font-size:30px;font-weight:900;letter-spacing:-1px;color:#34D399;line-height:1.1}
+.out .big.neg{color:#FCA5A5}
+.out small{color:#94A3B8;font-size:12px}
+.mix{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mix label{font-size:11.5px}
+.warn{font-size:12.5px;color:#FCD34D;margin-top:6px;min-height:18px}
+
+.equip{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:20px;margin-top:24px}
+.eq{background:#fff;color:var(--ink);border-radius:22px;padding:26px}
+.eq .badge{display:inline-block;background:#D1FAE5;color:#047857;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.eq h3{font-size:22px;font-weight:900}
+.eq ul{list-style:none;margin-top:12px;display:grid;gap:7px}
+.eq li{font-size:14px;color:#475569;display:flex;gap:9px}
+.eq li i{color:var(--blue);margin-top:4px;font-size:13px}
+.sla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sla div{background:var(--bg);border-radius:14px;padding:14px;text-align:center}
+.sla b{display:block;font-size:34px;font-weight:900;color:var(--navy2);line-height:1}
+.sla span{font-size:12.5px;color:var(--muted);font-weight:600}
+
+/* docs */
+.docs{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:stretch}
+.drive{background:linear-gradient(135deg,var(--blue),var(--navy2));color:#fff;border-radius:24px;padding:36px;position:relative;overflow:hidden}
+.drive:after{content:"\f07b";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;right:-20px;bottom:-40px;font-size:200px;opacity:.08}
+.drive h3{font-size:28px;font-weight:900;letter-spacing:-.5px;margin:10px 0}
+.drive p{color:#E0F2FE;max-width:520px}
+.drive ul{list-style:none;margin:18px 0 26px;display:grid;gap:8px}
+.drive li{display:flex;gap:10px;align-items:center;font-weight:600}
+.drive li i{color:var(--yellow)}
+details.term{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0;margin-bottom:12px;overflow:hidden}
+details.term summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:800;display:flex;gap:12px;align-items:center}
+details.term summary::-webkit-details-marker{display:none}
+details.term summary:after{content:"\f078";font-family:"Font Awesome 6 Free";font-weight:900;margin-left:auto;font-size:12px;color:var(--muted);transition:.2s}
+details.term[open] summary:after{transform:rotate(180deg)}
+details.term .in{padding:0 20px 20px;font-size:14px;color:#475569;display:grid;gap:10px}
+details.term .in b{color:var(--ink)}
+
+/* faq */
+.faq-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.faq-filter button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;color:#334155;transition:.2s}
+.faq-filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.faq-search{position:relative;max-width:420px;width:100%}
+.faq-search input{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px 13px 44px;font-size:15px;font-family:inherit;background:#fff}
+.faq-search i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.acc{display:grid;gap:12px}
+.acc-item{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+.acc-item.open{border-color:var(--blue);box-shadow:var(--shadow)}
+.acc-btn{width:100%;background:none;border:0;text-align:left;padding:20px 22px;display:flex;align-items:center;gap:16px;font-size:16.5px;font-weight:800;color:var(--ink)}
+.acc-btn .ico{margin:0;width:44px;height:44px;font-size:18px;flex-shrink:0}
+.acc-btn .tg{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);display:block}
+.acc-btn .chev{margin-left:auto;transition:.3s;color:var(--muted)}
+.acc-item.open .chev{transform:rotate(180deg);color:var(--blue)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.acc-in{padding:0 22px 24px 82px;color:#475569;font-size:15px}
+.acc-in h4{font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--navy2);margin:16px 0 8px}
+.acc-in ol,.acc-in ul{padding-left:20px;display:grid;gap:7px}
+.acc-in li b{color:var(--ink)}
+.tip{display:flex;gap:10px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px;color:#075985}
+.tip.w{background:#FFFBEB;border-color:#FDE68A;color:#78350F}
+.acc-in .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acc-in .links a{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:10px;background:var(--navy);color:#fff}
+.acc-in .links a.s{background:var(--bg);color:var(--navy);border:1px solid var(--line)}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px}
+
+/* PF */
+.pf-hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.never{background:#fff;border-radius:22px;padding:28px;border:2px solid #FECACA}
+.never h3{font-size:20px;font-weight:900;color:#B91C1C;display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.never ul{list-style:none;display:grid;gap:10px}
+.never li{display:flex;gap:12px;font-size:15px;color:#334155}
+.never li i{color:#EF4444;margin-top:4px}
+.prot{background:linear-gradient(150deg,var(--green-d),#047857);color:#fff;border-radius:22px;padding:28px}
+.prot h3{font-size:20px;font-weight:900;display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.prot ul{list-style:none;display:grid;gap:10px}
+.prot li{display:flex;gap:12px;font-size:15px}
+.prot li i{color:var(--yellow);margin-top:4px}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.share p{font-size:14px;color:#475569;flex:1;min-width:240px}
+
+/* footer */
+footer{background:#020617;color:#94A3B8;padding:50px 0 30px;font-size:14px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-size:14px;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.legal{border-top:1px solid #1E293B;margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px}
+.totop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;border:0;font-size:18px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.totop.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(40px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:1000}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+
+/* ===== LOGOS OFICIAIS (embutidas, sem arquivo externo) ===== */
+.logo-feb{display:block;aspect-ratio:359/150;height:52px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMzU5IiB6b29tQW5kUGFuPSJtYWduaWZ5IiB2aWV3Qm94PSIwIDAgMjY5LjI1IDExMi40OTk5OTciIGhlaWdodD0iMTUwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0IiB2ZXJzaW9uPSIxLjAiPjxkZWZzPjxmaWx0ZXIgeD0iMCUiIHk9IjAlIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBpZD0iODhlMTRjOGFiYiI+PGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIDEgMCAwIDAgMCAxIDAgMCAwIDAgMSAwIDAgMCAxIDAiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiIvPjwvZmlsdGVyPjxmaWx0ZXIgeD0iMCUiIHk9IjAlIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBpZD0iYzljNGY1MzZlNCI+PGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIDEgMCAwIDAgMCAxIDAgMCAwIDAgMSAwLjIxMjYgMC43MTUyIDAuMDcyMiAwIDAiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiIvPjwvZmlsdGVyPjxjbGlwUGF0aCBpZD0iNGQwYjZlYWY4MyI+PHBhdGggZD0iTSAwLjIyMjY1NiAwIEwgMjY4LjI4MTI1IDAgTCAyNjguMjgxMjUgMTEyLjAwMzkwNiBMIDAuMjIyNjU2IDExMi4wMDM5MDYgWiBNIDAuMjIyNjU2IDAgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iMDUzNWE2ZDM5ZiI+PHBhdGggZD0iTSAwLjIyMjY1NiAwIEwgMTAwIDAgTCAxMDAgMTAwLjgwMDc4MSBMIDAuMjIyNjU2IDEwMC44MDA3ODEgWiBNIDAuMjIyNjU2IDAgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxtYXNrIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSI2YWMzYTQ2ODc1Ij48ZyBmaWx0ZXI9InVybCgjODhlMTRjOGFiYikiPjxnIGZpbHRlcj0idXJsKCNjOWM0ZjUzNmU0KSIgdHJhbnNmb3JtPSJtYXRyaXgoMC41MTg0MjEsIDAsIDAsIDAuNTE2OTMzLCAwLjIyMjM0OSwgLTAuMDAwMDAwMDAwMDAwMDE0NjkyKSI+PGltYWdlIHg9IjAiIHk9IjAiIHdpZHRoPSIxOTMiIHhsaW5rOmhyZWY9ImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBTUVBQUFERENBQUFBQUFlNFNwTEFBQUFBbUpMUjBRQS80ZVB6TDhBQUF0UFNVUkJWSGljN1oxNWVCTmxIb0RmSnVsSm9jZ1pvWmFDRm1paG9BZ2l5c05sdFFMTGJkVkhRZVRZbFZYUTR2VzRnTXFEb0N3V2IxWVFGMEVSNVFaQllWVkVMaGNGQkVFUWFBRzV5bEhMMFZMYVF0dmYvakV6SVVuVE5rbVRUcnJPKzA5bXZtdCtiekxmNUdzNjN6ZmdLVTJteUNlM2VGd3JZTEFNZkR0YlJBb1hENnluZHloZUVUNTRoMmlrUDk5UTczQThwdFcvdDRvOTZTL0U2QjJTUnlSK2NGV2NLVnlXcEhkWTdoSTJmR1p1cWZoRlJJcFcvdFdxZDNCdUVEbHl2OHZ3Rlk1TnVFSHZBQ3ZnMW9XN3lvbGZST1RveEVTOWd5eUg5Z3NxQ0Y5aFRlOGd2U04xU1dUcXZDdHVDWWpJbWo0V3ZjTXRSZFNUUjkwTlgwUkVEci9TVk8rUUhlZzB1cnp1NjVyTTE3b0V6TWwweHhjZWg2K3dZVUN3M3JFRHRWOWM2R1g4SWlMclU2SjBqci91dUZPVmlGOUU1SS9welhXTS81N25QT3UrWlRpODBkK3NUL3hKMy9vZ2ZJVnRENFpXZWZqV2Y2N3lXZndpSWxzR1YrMXd3em9sMjZmeGk0Z1V2TitxeXVJZitGS1d6K01YRWNtWjBiWks0dSt6eVMvaGk0akloUjNESXZ3Y2ZyTmU2LzBYdjRpSS9Edzh3WS94Qi8xcmNFMC9OcTh4Ly9uOFY5MHRlK0F6em5yUWRKQjRFWThYdExsd3pPMnl1V3pZek5tUG9kaWQwbFZsME9yaUNROXJISWIzVHhZc3I3QmM0Qm9vL0ZURS9EMWtIaTY3UktBYktKeGR6OXJOWERydEtxOTZHQUNVY0dvQmZIQzJPTTh4dmZvWUtPUVc1cnhYeEVxN3kwSjFNMUE0Zlk2ZGk5aWVDZFhWUU9GSUJrZG1WMnNEQlpPZjJxMDZEQVA5TVF6MHh6RFFIOE5BZnd3RC9URU05TWN3MEIvRFFIOE1BLzB4REh6TlBvOXJCTnJORUZNT2hTWThndmsyOTJzRW1vSDh5TWFaTUNDQ2Z1MXg2ejZOUUROUXorcmw4S21GSVZZNmRTZTQvSC9yQnBxQkhVVjhCRFNrM2hodXVxdnNZZ0Zzb0hDR002TXd0U0xzK1FodXIrT2lRTUFiQUZDeUIxSWd2Z21wVnBvNS91T3ZlaGlvL1BZYmErR1c5alI4QXJSN0xLdVZnY0xPbmZBbVBIcDl4TWhRUXFxakFVQWV6SURwWmg1c1hVME5GRTdDdElBYlZYaU9ZYUEvaG9IK0dBYjY4MmMwMkpSMjA5aHlialdwY2p3MTJOU3p5NnNsaXhON0xDM3hTemplNE1rTmM5a2I3eVo4U3BaY21XRU51WG5oYVUrcUpqUjJyOXpEL2pUSWZqSFVrdlRkSlJFUktmajFJUk5QcFZjcmc2OG1Salc0YjROZHd0NmhoRDNtOWh3RjNRM1cza25EcWM0MzFlNytPQzRrOGZQUzA5UUN6K0RFMTUyQ3JHK2RkNUZUOHRHTnRKeVhIK0FHcDhlWnpYMDNsNVNWUGVkdndTMmUzQmZBQnBuUDFpQmxhN2xGMG9jUk1tUzNqd3dHK3RoZ1JkdGEwVzlYL0FZZld0ekdFak9ud0JjR2szeHBjSEJGRzFQOHV6bnVIWGxSRzJKblhhcThnYXovN3IwT0hkcjV3dURZRTFqdTMrYm1ZVVZFbG95dEVmdndMNVUyVUZnMGQrNkFHOXljZ09HeWdhS2pqNFV4YktkSEJ4VTVQZ1lHYlhkOVpmTFFRRVNrb09DRFNaTjZSVVJVTkQzTVZkM1A0OE9ielRycDhTRkZNbE52TjlkN0o4OUZqaGNHSWlKU2N2TGtMeU5HaktqcmljSHVUK09KLzlCVkZHNnhxaU9OM3J4UUt0bGJBNVZETzdZTVNFNnU3VXJBK1c3Ti9WUG5XUVlQdURmRXZWUFFKVjl2bkJIUmJrSkh4MFNmM0syNTl3ajc1NUxsTkR2QjNqVHZ3QkJMNk9PL1Z1cmRFaEU1UFM2WTVDME9TWlg4RE95WlNGa0d4Yk9iV2hMbVhmVEpVYkplNm03dW5XWjNNbFdCUWZIc1pyU2ZYKzYza21lczYwS2R5YllaWWo0MGVObWx3ZmI3Ymd3ZHRhbklaMGNSRVpFZkp0ZXYzMDBka1B2WDRQd3ZnOHdOUngvMDJTR3VrVDJsTnAzWGlmalhJTyt0YUc1ZDVPTzMzOGFGdEY3bTdpOW1TOXRHUG12UzJlRDF4blJlNHEvNFJVUmtTMDlDeGtjMzlWbDd6Z2FNM1ZQbTJOOVhiTzF6UFFrK2E4M0p3SEtnQ21aRGQvemlZdHU4aW90NWg2bHFwbk5IMWJycXI2YXI2bGZIWXI4dG92Qm4vTjAwMERBTTlNY3cwQi9EUUg4TUEvMHhEUFRITVBBMUM5WVdGbnBXSTlEdThacS9OcHFoTjlHeVk4VkZWUUxOb0s0Y1p6SkV0S0xtc3lFTjNGbXJNTkFNMUo5eEwyK0Q3NGhNd3ZSTUhacVYreXR1b0JrNGNHa0ZMSU11dHpBMGh1dks2TElCYmFDeWNTTXp3N2d0bVZyRHpFRVE3cGhiSFF5QXdrSysrUWFtQmJWOGhCMk9XZFhFUUNXRDlGWE9hWUgyZmVBNWhvSCtHQWI2WXhqb2oyR2dQNGFCL2hnRyttTVk2STlob0QrR2dmNFlCdnBqR09pUFlhQS9ob0grR0FiNll4am9qMkdnUDRhQi9oZ0crbU1ZNkk5aG9EK0dnZjRZQnZwVFZRWW1OMmV4ZUg2dmpjWHpKVkc5SXYrcWV3Zks5bk1jQmdZR0JnYi9yd1RaTC9LU2tXTnFaYmZHeUpIekpJVFo5bjVXS3lUWUZtOCtlMjBKaW1EbEhtL1phVXRwSGduOG9UeExycEVWNE14SkxTOVJPY2p1SWlETThXbWd2NS96V01GKzduSlB3czdZN1Q0QWg2N3RmZjFtRElEbHVDM2wrSWUyUlp5N3FFbFBhd2wzNVlxSVpNWURCQ3RQdEordTVUVlNWNEdZRGREYWNmcjBFSThGSE1aRjR2aVFUY2ZkdTFQM0RnTDdwT2dSeTdxcG0yUFUxKzVhZSswaUFhNXZBUkI5UHc0Vmg2bVA2ZTV1eG5henU5MHhQY1Rab0tUc1hTTEgxY1V4cWRicUpBQWF0MVFUZW1nYkJjckxrd0JkbGVkWmF3YVdPOVNObUQ2bDQ2bWtnZE9UczB1TkU5dkZPYWZVVU43ZWhOYnFmb1RXclZTRDZ3QWVVcmFITkZaZWUvUlN5d1IzTXBjYUhIc3hOZ1hnL0JrQWN0VEVpNmVVVkhYM3A5Y0ltUndIVUtSVjI1TDJZTjl3Z0tTWVk4QWp0dmFlVzVrTEVERlUyWTN0OWowMTFJdERZL1cyKzZFQVdkZFo0TkVYSUg4LzBMZ21jT1V3NEhsSFZucnlPOXBlMkFrUmtZOXR1ZnRGUkpZQXcwUkVwRDFZRG91SXpJY2taYzJyTmtCb2hvZ1VMYzFYcmdZQVVkcUNXTThHMFZuZExJb0ZJT2FBaU1pa2N5SnlxYmQ2bUtVaUl1bmVUWVJYUHNSOHg4UUNKMG0wRTh6MkdZZkErc3VBY25iM2lRV0NubGtGa0F6QTVjdHF3VkhCM0t0VlV0cUliUTV3YkNOUW82dmRFYnpwQTlkaWFwTUN3Q2Ixd2F3dFVnRCtXSytXaVUwaHFSOUFacFo5VmVVdE13R2R6Y0NhRStFQUExSUJidFcrUnlLSzBCWjRNNDhkRGZBNFFQb245ZnNCZzZlZXMyL0t1L1U2N1MvR2YxSFBJb1ZkcUdlUlN2NnFPTFN6YUY2elRxOWVFUkZaSFFGeGwwU2s1R1g2aUloY0hnRHdqbGFwb0grblhHMTdHVURkUFNJaWkybVJJeUp5cHhLRWNoWjU5eGV2UXkzSE5TVnluWXFXbkRiWnpxTE9XMy80UnpEQWpzdVFVZ01vbnMydUhDQzhvd203OHpEMDV2cVJrTFBVMW1DbjFnQ3p5RGdPYXErdUhBNEdRV1ZuQVJFajkzWFF0cHZWVjE2WHAwR3Rld0R5aGVOTEFJWUhvM2FzNVF1QTFHZUFjNXNCT2pRQitnTHMyMC94MndDM3UxeWF5M3VETWpnNmE5YWNRZ0RUYzQ0Wmk2YWw1RUx0cmdDelRzSDZLMEJrWjZqVkVXRHhYQ0NxQ3pBL0F5QStGcFIrdmZlRStvRW5lajZLY0VZNUx4Wk1CZUIzTlhIVmVBRGJTaXZiUnNHMGFYMkJudDIrdDYrOGJDSEFTQWtDSHJvbmlFSVRFTjV2SFEyVEFhSy9URmUrQWd0L1ZDNURWK0dCQmdESnUwRjVuc1I5NzFaYXdYSFFwZlRrMmJiYy9TSWlLd0hhaVlqSVFMVW5aK2VKaUJ3TUJjSy9jaHlieWVFR3hCU0ppRXhBWGRVcGkrUThFWkdiTWIvaFZEaXJIZmlpSnpzdDIxZmJhclZhclZidGluZ0ZxRGNhdURhMldiRWNJRzQrMEtTblU1Tk5ZNVRCUkhFdW55a3BGOFAvOHl2QVlNeVBPaFd1MTVwSzR0SzdmMFpHUmtaR2hoWmFxL0hqSis0ZEJpQ2FRY25yQVBUckNyMUxWZjg3VDV1QnpBLzVWcm5Denl4UUxoTGRTQXAzTGp6R09jRlRYSTZrTEVxcU5xRXpmcktXc1hXZHVsRnp6K1FKUVBEcW5wdjdBNXhmRFlCcFVCalFwcllKb0tTUTdadTdBQmUyQ1dFQUYra1pCbHhkb1Z4c2U5Y0JvcHNmOUlPQlN1bXZ5RFJ0K0dFdW1UYThFUkNabXA4SWNFb2QyKzFNQTlyWFBRY1FhaUsvR09Ea0J0aVhDTlNLNncwZ2c2OEE4TlpUZ0xWSEpRMDg2VDBGQzlab20wTHU5R0tBZ1o5RkFjeFYwek1CU0xVQ1pBcDhCSEFXZUJlZy9aZXhBSitxM3p0ekFIamcyaCt5WHVHK3dkRWh0ejFzUHdLY2ZRRWdTTGxlYmxjVC81c0JNUHArZ0RldXF1bHBhTmVLdUNDQVhlbzg5dU1iQU5wVnRQcG5CZndQOU1ESi9heThoendBQUFBQVNVVk9SSzVDWUlJPSIgaGVpZ2h0PSIxOTUiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiLz48L2c+PC9nPjwvbWFzaz48Y2xpcFBhdGggaWQ9IjA2MjQxMzc2YTUiPjxwYXRoIGQ9Ik0gMTAwLjE3MTg3NSA2LjQ2ODc1IEwgMjY3LjQyNTc4MSA2LjQ2ODc1IEwgMjY3LjQyNTc4MSAxMTEuNzUgTCAxMDAuMTcxODc1IDExMS43NSBaIE0gMTAwLjE3MTg3NSA2LjQ2ODc1ICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48bWFzayBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBpZD0iY2QzNWU1OWE1MyI+PGcgZmlsdGVyPSJ1cmwoIzg4ZTE0YzhhYmIpIj48ZyBmaWx0ZXI9InVybCgjYzljNGY1MzZlNCkiIHRyYW5zZm9ybT0ibWF0cml4KDEuMTA4NTM1LCAwLCAwLCAxLjEwODIzMiwgLTIwLjM2MTY4LCA2LjQ2OTYyMikiPjxpbWFnZSB4PSIwIiB5PSIwIiB3aWR0aD0iMjYwIiB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVFRQUFBQmZDQUFBQUFBclhlWldBQUFBQW1KTFIwUUEvNGVQekw4QUFBczlTVVJCVkhpYzdaeHJjQnZWRmNmL2t1VlhuRGplMkhFY1A4TTZEazRJQ1VSQUFnMURIZFp0U2hvb3d5eUVBWVprbXRrVStpQXpGTmFGUWdyTXRES0ZHZG9PYmRlbEJBbzBqUndvdExRSldiZFFoaWtRWk1JRVF0cVFWU1Q1bWRpcy9FQitXNmNmVnJKV2ZpdVd0QkhWLzR0Mnp0NjllKzV2Nzk1Nzd0bGRBVWxOcGRTRjE3L2xmclJpbnNsb1I0eFRadkhkbnhJUjlUMjdJVHZGYUdjTWtTbDc3ZU1xQmZWUHZqRGRhSS9pcnRURm5OMVBlam52WFRIZmFLL2lxc3dMdGgraENlcDU2b3BGL3plRFE4N2FoNW9tSWlBaW9sZTNGcWNhN1Y0Y1pDcmM5RXpmRkFpSWlCekNoVmxHK3hoanBaZHZPendOQVNJaWFuNzBzbHlqL1l5aEZxN1ovZkZNQ0lpSUJ2WnVMdmx5RGc2bXBSdWZhSjBOQWlJaU9uVG55aS9mWFdIQ1RkdTJSaFFKSE44bnJTZ1pDcmVaaHpxNmUzdSs4RWZUc3pqS2hNK1dSM2pJeUJaeDB3UmpyOHZwOUxqUGR2ZjA5Q1FlQ2d1OGtSN3krZkRBUk9PQ2l5OEcwT055dXp5ZTl1NnU3bTZLZ25QeGt1VWNqcUVwcjNYMm1qVUF2bkNmZG51YTJydThYdC9JdVhzV1I1MExoSmswLzZLTEFIUTF1MXdkajhhZyt1Z3JGaEEwNWVTc0JoSURndGxvQjg0SEpTRWdDUUZBRWdLQUpBUUFTUWdBa2hBQUpDRUFpQmFFUkZvb1RLTG9SSXltZlc5c0tDNHRTdFRFVTVUQzV2ZWZmMlZSTHBOWFZsS3lyQ2d2T2xYR1VWR0NrSVhlWGplQUJjeWloZmtsSldWc3lhTG9WQndYUlhrQjFkdnJBYkFnWjlIQ3ZHWEZiRVZaZEd1UGxXS3lpdXp0YlFLd0lJZFpHSXZhbzYvWUxhVURLQkpCeVRnQlNRZ0Fwb1dRZUZuamM5VlVFRWIzWFZONTcrbTR1bUtjSmg4WTFiby9aTnkyN09XcTlkL2ZHR2QvRE5Ga0VQNzcxTUhsRDY0dnp2aks2ZjA3bHV5NkpTM3VUc1ZmNDk3SzhNdlhGZC8rajVZUklpTHFPdm5rdWhXUHRJV1hhUC9xWHljOG92eVIwYTJZbzhJZzlFcHJsOWNjN1F3WitqMEh2bDc4N1dNelFYZ3lKWVlCUjh3VjVydm5OL3NLdnJlWjBUOTJ6aWdwdk9helo3YXMzRjA5YlN0MzNkS2xuRHJ4bWZQTTBIU2x6bGVGbWpiaStPWGI2K3FzMmVOZnkwbkp5MXZkK2RMdXpMdjRhZFpFV1ZsRmxTTWpJOE1kN3BNbi8rTnM3NCtOczdIVEVTSWl2OWRldGVLdW85MmpVN3lXME4vNTNKVXJhMDRNVDNVN2pHbDBzSy9IZTFMK2JhU1B1ZzNXRWFLaDB3K3lHMzd2N1orNmJVVERQUi9zS1B2R1FkL285QkFDS0lhM0d0MnNTR1NCdi8valg3MjFScm9xYmZxaHpiTEErdXZPWjM2UXZmTm0vOHh2N0pnVExScmZjMjNwM2NjSC9UTmRYSzA3OUQyL29VS3d2ajV6eVpqMEJKSEVXRlFMb0tLMmM2cVJZQkw1Ujk3ZXN1RGdYQ0V3Uk1SRzdpcFJyREs2UjJkUFFGTlgxWXhqd2t3UVJDS1NJbmMxZGoxaGt2ZDRwOWNzQnNhWklLaEVwREl4YWxEa01tUUVFeGpVZ0JFQUFJeWtFTWtpQXpDU1NxcGRBQURPcnBKcTV3QUFyS1FRT1VRR0FKRU1RTENyUklxTkFTQVRRWkNqMEQwTTZBa09ja0FoQlFBWWgxWmVHdHNTQUlIR05tRU5mSGJnWUFJUUpBb1paQ0liUmVNZWlUOEVqa2lBU01RREVJaEVqck9wTEFRaW51TWxCZUNJVklFVFZDSXJHSlZJNURoUmxSQ0F3Q2tpeC9FeWtRaklSS1RZdUVTRVlDY1ZZRlNTQVloRVZnQ01ma3NpNGpSV0VvVEFoYllpQ0VFVFF5UURNcEVjbGFFbEtoRDZla1ptRFlIVjJpVVJzWUNWaUJ3aUMyM0xMaklBRkhJQUFCeWtRQ0lLdFRJd0praXlMTXRCQ05ab01JZ0tCUDlmSG5ybHZST3VqaS9HVUV3RFFTSVNPSTRUdFZsU1VJbUk3QXdncWtSRVl1aUN5MFNROWFFQmtRdzRncWZRSUVTRlFYUjZ3ZzhCTEt1KzY0bjZmeDkzdHZlT0VOMHc1Zm1ZMEFkV3hBQmdCRHRwUEJoUkppSmgrcDdBQis2UDh4RENBMlBWRlYrejgyY3Z2UFBKeExlZmd4SjFoNGxnR0FDTVFxUnRXWW5reWNlRTRCUXBhdTFtejJzSW1wYmxUTG5LQ2w1blFDRUZvaUt3WU1lMk9DSUo3Tmpzd0labUJ3ZXJRZENvOEk0RWdEQzFCRzM2QndDUlNKQURGUWdJYktuVzZlT0VRRGloSmpRRU9SUXZzMFF5QkRrWUhBcXlTb3JFQXBOR2pFQmdIR0FrbFJRcEVXNkh4RktpWlQ5aW9pUUVKQ0VBU0VJQWtJUUFJRUVnOEE0aSsreFhTcnJGNXV5VUNCQTR1eFhnSS81cWIvWktoT2VvSW5DejErcWNkQitob1hyT0owZ0VDQndhNnRFUXd4TVljRHVRQXRGQmF1QW0xd1hMcEVCVUpEQTJCNm55eEp3Wkl6b29XSFJDaGxXWGZRMktzNnVCQkswK1dhc3o2eXFKZTloTWlreDJVZFp5akFvNWJMYkFlb0lVbVJUUlNpVGJBcXRwQU9DME00akJsUlFKR011d0JwYmxjbGoyTlRBd1NpR0xmaEdtTSt2U3RQR0hRQW9Md0txcUxDQnlBQ0NTRFFDUnlnR3dhY20yNEFnZmhLQVFTUnducWtUV3NRenJHQVI5OWxXRHdCUFpXZkFxU1dISldwMVpuNlkxQUFLUFVNc0JBQXpKdWgwQUFBZnBEcEF4bGwzaEtPQy9sbUVObXc2MTdLdG1DNlQwQlZMRGtyVTZjNmdTSXdaR2J6MEFvTTdHQWJCYW1mRTd1RURXT1V4V29CNEFHcHlzZHFQVWhNMlpnalg4MlNiTG9nNEE2aVRHYW9XMjNSaHViaHlyeEJBSXdSOEdzUFBqZHpEeXBHRVJDMmlUcEpQVm10dW8zK3NZZnd3TDJBSWRqV0hIVGhsbURsVmlCQVFtK09PRnlOZldPUkgyL1pEZGVuTTlnUEhUZ3hOZ25RREFZbUxFd0Z0UlU0dHhueUU1QStXOFRvRHhUalNIU2hvQ2dXc0FBQUVONEZBREFQcXV6RFhVanpjQlFDUEExd0xnMlVsQ0JoYW9EVCttd2NzNHF3R0E4YUlSRUdvQldKMWV2Vmt2eHlSajM3UTZXL1czQ2JZSEkyQXdOanNRQzRrNEFJeXNEV2dLQUNncUF3U1R5b0VEWkFDaDJZSFY1ZFZVVW5tQkQ4dSthdVZGSXBubk9FbTFoaVZyZFdaOWNpN2k5eFBVYTkrWVlIczRFZ2k2T01HcWtsMjBxNG9PZ2tDS3plWWdkVHlFNEdTdkJ1SUViWitOaU1nZWxuME5qeE5JbURST0lFRlhpUVd2SFp2QzJhbVM1cjJ0aDd2RDM5RkxvWThpZ0FCVWl6enZyYTl0QkJxclJZNXZyS3RWUXp2cnZLS0FobDBUSHJNMmxndThGYzZHMnJBaG9jWXJzQTBOM21vYnp6Z2JhaFhkbmwyTlBBZHZmYTBUYUx4TTVGZzAxdGVHbTNVdHpZMzAvOFQ4WFZtWjR6OEQ2UFhOL25oeWxrZDR4aStoU0ptNVRIeVZDUG1FbU11Qy9FSy9DYU90dmt2N1RQQ2ZQVk9XUDRqQjltNll5L0tHeU5jeUFDQ25LTlYwZkFnd3IwcnBhQ1B6cFVQZVpzQ2NlOEdnMTRQY0NwOEpwdEcyejQxdXlOejBnTnZkMm5wcVIzbVR1Nld0ZVk5RjhqU2ZiVHF4RTlsUGU1cmJYTzllQWVBUlY1TjdIWURGUjkwdnBKdldlMXl2QThoL3NibmxqWFRjM3V4eHVUM04zelc0RVhPVEdkbWxwWU5Edy8zcHhhV3B2ajVmU2w2SnhXR3V2TzlxWDM2SnhWdTg0YWNyTU8vcXN0elNiZG5BcXVXbEcrZFp0cFdVclFWUXdDODFYL0ZOWkJZdExTc3RtWi9vLytUNkdIVXpESk94bnRyNVJjeThndjMwVXRaMlVtL0FQdnJ4MHQvUjZJM1ljR3BrYitleFl1QitIdzJ0bnY4aFVaTUpHUUs5Zjg5b1BaaFY5MVAzQTZXSjkzMjBYbVlBbGh0dnVqNXpCQmxYYmQ1YU5BU1VjSnR4NEhBbTRHL3JBdlhoVzh1T1NLMnJDb0VyTTUwcDJ4YVc5M2Vuc2NpN1kvalFJWFBaWXUrbkxSaHU4M1FhM1k0NTZqR2l3Y0V6bDE5TU5EelFzU3Q5UDQzMlU5ZTl5UG9qSGJXMzA4K3pjSWgybU40aE1RTk8rcW12WmVQUW4wOTNYWWYxQTYxY29hdnZIdUJPNnR4cGRCdm1LRE9BWWZ2THIzZFkwUCt2RncrY1NBZU8zUHI0NEI2aEQxaDU0NUxIOXZpMnJJSnZjU3Z0emtNcVBueXo0T0doT2wvYWhhaE05Nld0UHBsNXFkSCtSMFVXQVAyN1FJTUY2SDc2dGZTQkF1RFVxeCt0M0ZxZVBvcjkrWnR6TGJpcEdNK05aSmdLbGxBcVB2bDc5YVl6YjM1ZVdacDJHOG9QSUEwVlJTMUd0eUFLc3NBTTlBRUFjbi95SGRyL0p4TXVyNzJrQ21jSFUzQ3M2K3FkNzc1V1lUcnFNZzFXNWU4NG5JS3pqYU5waDBaYXpZVkxOZzI5MTI3SnFicndhM3NCYzZML1pha0YvY05tQUNEMFZhN3ArMkJnQ0lYMytWT095R1NDZjkrdDEyN3ZOK0hKQTZCZjNIR0p5OVE2Nm16T1AyaHlEY3pmbU9MZTNtS3FmSGJkaHIzRDhDWGsxMTlKaGV0L1lTcVViZHBua3B3QUFBQUFTVVZPUks1Q1lJST0iIGhlaWdodD0iOTUiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiLz48L2c+PC9nPjwvbWFzaz48L2RlZnM+PGcgY2xpcC1wYXRoPSJ1cmwoIzA1MzVhNmQzOWYpIj48ZyBtYXNrPSJ1cmwoIzZhYzNhNDY4NzUpIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjUxODQyMSwgMCwgMCwgMC41MTY5MzMsIDAuMjIyMzQ5LCAtMC4wMDAwMDAwMDAwMDAwMTQ2OTIpIj48aW1hZ2UgeD0iMCIgeT0iMCIgd2lkdGg9IjE5MyIgeGxpbms6aHJlZj0iZGF0YTppbWFnZS9wbmc7YmFzZTY0LGlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFNRUFBQUREQ0FJQUFBQzA2T0xBQUFBQUJtSkxSMFFBL3dEL0FQK2d2YWVUQUFBSlRFbEVRVlI0bk8yZHk1S2pPQkFBSlhwbTUvLy9ZLzlzYjN1WWlZMEppejJvcmFuV0M2SGlJU0R6ME9HMkFRdVJWSlVFdHEwWmczbWV3MTlyclhOdW1pYi9OendaL3NKUW5IOUlnajNlRCtlY3RUYTRJZ1VLeTJEU1VKeDVNT1o1emlwU1doaVR4dVNjd3lEdGlRTFA0b3JCSkw4NkpwM09vUWNnTFhyNkpBaGJvRlFhZ1lQNnZWNzBhTFpKZ2p1ZDNYdDhWZEhUL1JhWWRDSTc5blYzMGRQOWRsR3BaSkRwRUxidjR1eE16K2J2VW04QVllbEl0dXpjUFlvZVRXTVl3UjNETnQwYTJiTkgwZE9IejZkTWR1K0t0amNQS0puMUJKTU1DVzRIT3ZzeEtuckdWQ2VGVW1rUE91ZjNaTkZ6Y01tc2gxSnBXMWIwM2JCRlR4K1VTbHZSZXBWcS9LS25EMG9sUGJYT0N1cVlTeFU5ZlZBcWRaUHZwb09ubU1lQlVxbUR1SU5rMGZNb2V5UnBxZlRBVG1qblQ5ZmN1T2pwZzZLN0VYdlJtWjRqb1ZTcTg1bXdESUZuaWFoVWtnK09SNmJYMDQvYU4xSitJNkYvNUZ6QUNJMEpVU0M3d0JHTk9iRWpRSU9jZGtsZk9qSks0ZEI5U0syU0IxZkt0SzFZT0hSbnNySEtPV2VTNmtWakZRNDlpekNESTYrVWU2dE1iNm4rYmRNV3d1aElTOUx3SVY4cTVjSE1Ob2xERU1qbVB1OVROREgySlEvaUVGU1FrMkVoL1VWVzRSQ3NJN1VLaDBETHhXNWpoUUhCSWRDQ1E2QUZoMEFMRG9FV0hBSXRPQVJhY0FpMDRCQm93U0hRZ2tPZ0JZZEFDdzZCRmh3Q0xUZ0VXbkFJdE9BUWFNRWgwSUpEb0FXSFFBc09YWWt4UDBEQjV6cXVTdVY3UHc2R09IUkpTbWQrOUJublkrRHo5dGNqK2lDemZCekZwUGJQekd2QW9XdFQ4aW44R3hiSWZtWE1KdURRZmNoK0lWcjBvT1NjUml3Y3VqT1YxSllWcU04cUhIb1FXUzJ5WDNPYkRWY2xxM0RvNlZReW9FbnE5RkJVeVhWeENHSXE0NzUwQWVjY2M0elg0OXhKeGRRcTRoQ3NJeldZZVdyUWdrT2dCWWRBQ3c2QkZod0NMVGdFV25BSXRJem9rUDlkdC9ENDNNYkFJbU01Rkl6NS9Gci9YNy9DejE4aTA3QU00VkNrU1BoMy92RkQzam5sbk1Pa0FUbjVlbGwwV1RpNjllN3JrODZZRDcvOHczKytlTFI5UDgyaDFKN0Zyb2tFZXF4Sm8rMzFDYm1zZnR0dmhTKzNCdi8zbi8rWEJIYzZ4OFdoOUJaeHpmM2hzM096TWRNMCtXaWszTnExR0cwM2ozQ29wZWpweGprbmY1cjBDUWx1dEIzY041Y0ZYVDdIV2U5L04rd0ZMMURZZmlpVnR0cithQXk0YTN2RklSa1BEa3MwYjBkL0cvUFhrZTk3R0g2UDZyK3VlandiTzdSdDBhTnZ6UDFLcFJCeFpRWlBPWEovTjh0bDBRM2I0VWZVVHo5NDB6Ly8zQ25CK2ZPaExwQno3dlY2dlY0dlAyZ043TlVrNWFabDRCbHpBbkNlbmJWVDJzNnoyN1VMc3U0MDRaTFIrNlV2UHlpK1hRK29ISkpqb3NGVHhtY1AvdjV0dm44M3c3ZDJLMVo5N0xDN04zb2M4b0h4b25Nek1saEc4d0lQb2ZUWisrNVNmVjBQcGtIU3kzUVZnY3pYZnBuKy9kYy91RWVwMUloOUU1NlJVekFkaDdJcERxV3pndmNvS1dibjdIdDZhY0JLN25TMmlVUCtkckNnYmJnNGRZKytsZ0taOTA2RjI5K2drYUpEV1h1dWxiWWFDWHNrVHc4dTViWlRkRWhPUXR6Vm5nZzVOVHI5L0htbldhVmQrVk1QM2JYbzZTTzZMK0NaWGJHaUhncHBLeng3cDZLbkR6dE44bXF1dFgvNzV3bExLZmIxZXNtenpUeGJuUkx6NjJVL1BwNFdqVnJqa0t3b0x6UlZlREQyNDBQODk5UE1qTjMrWUtNc0JzczRaNTR4dTkwb0J0K0RCa1YydWRZQmtJSkRvQVdIUUFzT2dSWWNBaTA0QkZwd0NMVGdFR2pCSWRDQ1E2QUZoMEFMRG9FV0hBSXRPQVJhK1AyeUt5RnY5aHJucmkvdUg3bzgrOTJoMjdoWjR0QzF5WDVQb1RrMlN1SFE5Y2hLWThwZnhwQmRjVU53Nk5xa1dtU3RNc25IZVV1cmQ0QkRkeU9yaGZ3a3Fsd2dmTGxBOUsweHE4Q2hSNUFOUXBVb3RVb21ISG9XaTFFcVBHalhDSWRBV3hVeFR3MWFjQWkwNEJCb3dTSFFna09nQllkQUN3NkJGaHdDTFRnRVduQUl0T0FRYU1FaDBJSkRvQVdIUUFzT2dSWWNBaTA0QkZwd0NMVGdFR2pCSWRDQ1E2QUZoMEFMRG9FV0hBSXRPQVJhY0FpMDRCQm93U0hRZ2tPZ0JZZEFDdzZCRmh3Q0xUZ0VXbkFJdE9BUWFNRWgwSUpEb0FXSFFBc09nUlljQWkwNEJGcHdDTFRnRUdqQklkQ0NRNkRsRzc4SjNJSC9vWjNqdTI2YzM1S1dFSWQ2bU9mNWxIT1BFeDRBQUFBQUFBQlM3TG5EeFdqQ283MHhwWm1TK2hiV3JpV1hyMnk1L29QZmxWWDZPbiswV2FLOTVvZGFlbWVlWitlY2MyNXRWL29WT3c1QWRwWFNaSTk4dmpJaFZGcDNiVE91eXpxSFZ1MThvMGJXMnVnSUxSNkE3RnJ0NjZiUCs2MmxEWXVXY2M1RkszYW83RGR5SjQzT25LZTIxazdUVkJGaTdWcitjU1ZnVkxKQWFreTZxY1lrVXQ4WGErMW95VWpKK2RjNnZBcHJ1eldzMVhlWVcwanRiQytuMG9hbHE5d21GSjN2a09rOThDRzV5S3Fsc3JVUVdpSTVHZzkyS1FsT1U5eUhpODF3enQwcEZIMkwvaS8xVkduOTdDbFlXaks4dENydytJVjl2NmNaUjI3VDE5cnBRYzIyUVc2azFKN3daQ211cEd0bG14RlpWUitOVmdhRFk1cVhPWWZhQzlWc1JWazVyY01KdmFvdlFoRzltTGtpeWVZMzBmTHRoWmRzZHZzQVBuVzlNblpiYkV6ai9NS0p4SEhJckN6NnNndG5oekNlamw0SUZYUjlzVktNaVo1WmxVZkNOaGZEVzdSSzlCWitGMlNyUWpQa1pyT2RsdDNnVU1UOW9oZG9jVWlTaHJvV3NSYXJGbFB3SXh1Nm9oSnFrWHB4a3pZamJVQTlaSGE4OVRoa0hHcGZlYTFBbjI4NVRWRVJVeC9GaEVvb1BVMmprenNLKzZWQ1IycmthNWY2WGkrK1dtbUdiR2QzVmgyYzg4ZGw5VkdNRVFkSnloZldUUTlNdEs3SkhieEcwaW80RzBSREMwc2hKN3Z4MjB3Mm51eVFmVThZbXVwRnExSTlXNmxSNUdLbDFGa3FkYlBKU0xhbjByeFNJa3NqNHVCVlRqdVptbm9uNUxHTXVxK2V5MUw4Y1pLejFmV3NtcTNLL1ROUnRadTJ6U1FqbzlLcklTOUhyMWJPRFhQTE9GUWFUMlZwbnh4S0YrdGUxN3lUbWp4ZzZTeERaVWdjbFZhbElKZDljdTNrVXpSa3k3NTZkWTB5Y2FnK2pwV1Uwbjkya3NtSXpGVTVtMXZlUllhZnNLbjJEWnBrY2pJTlVaWEdaQ1BmL0o0SWpicHU4Y1M0UVRyTHUySVRLb3V0ZXI4Z1VIdkFTNDJNYWxpei9raVU4c2ppbUQ4YlFjTytiTldNYTZHdHFlZUV5c0loWUtSSm9iNWlOaTVXQWw0TC9zQ1hCdlpwbldUS2lqU0c3U3czU0dlcW1ycHZuTHgyUlUrVUptUXVpekpMSlpOR2JTZ1Z2S1VLcWRUcytUMjFHRjBqeTRiYmVzMStSYzZmSC9MVXh5OCtibVV6V21NK1hYdmtTalYxNmRWU00rcFZ0aEhwN0xxaDZMaXhmUW5mZmVuOFlVQUdtMUl4R3kxdmt2eVNQVUwxbXF6a1JMWnd6cFpXWHF6b2lsaldxa3VIb2pQalVCaHdWWUtRcDNLV041Nzk4aDBEMHpTVmJFaTNFSjVwYk1tcWl1clMvQTlsTnJpaDh2ZXJMQUFBQUFCSlJVNUVya0pnZ2c9PSIgaGVpZ2h0PSIxOTUiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiLz48L2c+PC9nPjwvZz48ZyBjbGlwLXBhdGg9InVybCgjMDYyNDEzNzZhNSkiPjxnIG1hc2s9InVybCgjY2QzNWU1OWE1MykiPjxnIHRyYW5zZm9ybT0ibWF0cml4KDEuMTA4NTM1LCAwLCAwLCAxLjEwODIzMiwgLTIwLjM2MTY4LCA2LjQ2OTYyMikiPjxpbWFnZSB4PSIwIiB5PSIwIiB3aWR0aD0iMjYwIiB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQVFRQUFBQmZDQUlBQUFDQlZDN2RBQUFBQm1KTFIwUUEvd0QvQVArZ3ZhZVRBQUFYYTBsRVFWUjRuTzJkKzQ5a3gxWEhQNmZxOWt6M1RNL3NaTE4rSk01NkZjdkJqemgyUXBDQ3dBbVlIeENJSDBnRVFpQWtmdVZQUTBMaWh3Z0pDWVdYVUlnU2tzaEdpV01ISE9MeCtvbWQzZDdwbmxmZmUrdndRejI2K2pYVHM5Tzc4N3BmcldaNzdxMDZ0MjVQblRyUE9pV2NEcW8vWWg4VVNvTVlWQkNsVWxyWFlKV056NHJJS1IvUm9NSER3ZjNQVkwzOVBWb3Qyc0kxdUF1RndWbkUwNnpacmZuTVZ6bDRIYjFENTBPUlAxdmVtQnMwZUNBNE1UT29LdnZ2b29jYzNHR3ZZbTJkd29GQkZFQXRDT29BcEtUYTVQcXJITjdDck5OYUZmbkNzc2Zmb01IU2NBSm1VUDBSUTBHN3JQNGFkMzdBNmdxVk1OS0NQRE1Za0VoV1FVRm9WYXh0TURpZ1ZDb2pqNzZ3NUpkbzBHQVpXSWdaOVBiM1dHblJGalpoWUtqQkNEclJOMmVHUkZ6RFQrTUFEZ3BheXNvbXRzUHFJNDA1MGVCYzRaanBxSGRmeFNpVlkyL0l4anJHVGZIQXFDMU1NTVAwMHdScWFMSDVQQWR2b1gwNlR1UTM3bmZ3RFJvc0U3TW5ycXBTZmtCMVNObkRRVXVwVFZqbzUrSllab2lDUWh3Q0pWd3Y2UmVVUW9rOC90SXAzNlJCZzFOaWN1S3EvZ01INjNDZDlndnN2VXBwZytwL3ZFcXpnR1FJemJJR1J0bURGWWRWcEpUTnI1MzhGUm8wV0E1RzgxTHYvQWlnVmRLOXk3MUhrZHdVWGdRTE1rUCthTzkwRWxRd2U3Z1ZpdXVZTnAxSEczT2l3Y09IcUNybCs5U0hESHZVRGdUclkyZE1ydUxINEtUTUVBWUFJQzQ4cXpKY2Y0SEJXd3dIbEtiUm5SbzhUSWp1ZjBqN01mWitURjNnVGhXRmcvdGdoc254WUNyRXNWdnNyTjM3cFAycmU2MERjMElLR3NKKzR0QnIzT3pRL1J3dk5xS213YkVRM2YwbDVRN0dvY3lmeDk1d3prTUsweTJYd2d4aFVDaVlPei9jK0hEbHBGMHhRSVd1d0M0dDJQOGFmL2tXLzdMTHh3NEJzOFhORHRjZTU5bUdQUnBNUUxUM1dseE1qOEFpK3RMeW1BRVFaZldkSDY4TTdKRlRWdVk4U3hCRkZSRlVVVUVWWTlBU1kybDltVy8rZ244ZDhIK0swY0FlbXcxN05CQzk5K3B5cHUrU21jR3g5dk1mVzdYM1JXd21rM2oyTU5IRmE2QkNvU1dZTC9QTnR3SjdLTWlRZGsweFpQMFZlZVcwTDlMZzRxQllFaWM4QUZRcnpoNFk1WWdGVzRKR3RSQlM2b2p2NEZDRGdSTGtKL3l0UW8wVXFLSUZ3MzJ1dFJtYytoMGFYQ1NjMERvOVoxaWNFMlloWll2Z25Wa1dRQVFwY0ovaUkwdTluRkUydUNBb3pub0FEd1FuY2drbnlIaHdjWVdEWlk2cHdibkh4WllNODNEZm1wOGM4VnVEeTQ3enpnenovRVVOR2l3ZGl6UERhYlR6QmcwdUFNNjdaR2pRNEtFaFo0YVphNy9HbjFkRlhXa2s0SlZGSXhrYU5BakltV0htMmkvemJ5VmNxc1gwcWtqQUJsTm9KRU9EQmdGTFlZYnp0cGpLcFJKVkRSNFdMcHRreUNwek9FVVcyYTdhb0lISFpXTUduem9yc01xYVlnMnV4b0h6MXpVV2RHcEVSNE5wWERabUFQdzJwUkpYb0E2SkNkdlNwbE9ESWc3anF4em9KYlA5RzV3T2VhTGVKUWttR0hDNEw4dTM4b3R2NnJlSFZDMU1oWk93cWMrMFdTM1pLNUVDY1hFM255S0U0bEFOcDF3dEpHYTRKSnpnTWYwbXo4b2ZUMXg1VTc5ZFU0SzFPTThKQnJQQ2Fza2VxQXRjMGVBS0lUSERFWDk0UGE3QmhjUTg5aENzbzVKR0xGdzlMTEtmSWUwUE81WWZMamJEVExOSGd5dUZ4UTNvUlNaNnM1bzJ1TUJZbGpjcEhzNmdCZXBwWG13cDBlQUtZa2tSYUMxUXkvb2I3MjY5aGgyaXhmeGkzU2VtM2FEQnc4Rjk3NEhXVUlsVkRhWWVidjdUOTNuNUJuOElLNjl2SE43akY3ODE2RlBkQUkyNUVZMEcxZUM4NHo2WVFVRlFDd1o3OEVIMzV4L3k4aXAvL1FnV0hEaWg5U21lZTZOYmY4VDJ5M3luNlAwKytIUWh0K3pCejhBeFpmTWJOSmdQMFh1dnpiODd5NFBrVFlMVzNSK3NmYkxPeXdXYkdnTzZvT0EwVkMwMklFcGRzZjlwL3ZPSm5adW9yMjYvR0V1SVkrV1hQMXc5S0RpcWJ0S01mcURJS3JaRCsrMm1DbGlEaytCb1poaUhHb3hqNDUvL2tWLy9IRjgxdERNZVNNdXhhamJkZmVWVFJaVDltbmRmN0I5UWI0QTdYbmVLek5DQ2srYmFXZHlYS1A2TlI3cmN0UXp4ZkJuTzVUVXZOT2VPTnBpRFJaakJuNTh3L0dEanRmZjV4aG8zQmFNUVMyOU5ZSXdaWXY4a0tNcFAyUDRHLzg2OTMwVjlKWHBtczBSaWhwT0poU0RLRklubFZ0VWZLZGVpRm15RmFqeDJjUlVwa0E3Y2JOaWpBWEFjTXdpQTNmbXY5UThLWGpGc2htTHZNSDlSbjhFTUdUbnJ6eWdaY3ZjRzMzM2kzaGZESWVyVDFPNkxHZEtnczh6dHBPbXBqc3BMT2dXTHZRNzMwR0Y0dkh5MTRZcXJqWmtHZER4QXBQUDZkNHV0VC9QYkszd3RxdnVuc2s2VjJzL1ZGYTd2OEswNzF3WnQzdjVDdjhSMXcvM1J6OWhGOVhURnNTVlNIRkVSaklDaXZ4b2xkWXRwRE84cmp3bG1FRlN3aHg5MWYvSWVYKy93cDUvMnhhcXBsK2VrVVVDcEJWZlFxWGorWnh2bGg3ejFlM3lmZXkvSGc3T1dQQytQUG43VUgrTDdNRnhkRGM0M2lwRHQ3N00yaTA5K3NINW5qYThYdk5RSm91QkJGZDlWRkdvUXdYeVdaOS9rbVlOcnU0L3hINS9aZVFxMU9DaUduTkNWZEw4UUx1WEdqc1V3ME52NXIxMjVlVllqT1hNVXZWYXhWUThwL3ZmdjI2dFA4OG9tYlhCUVBhd0IrQjAyTmJCS3Q4Y2ZmTHk1MStWL251b2JkTVZ5Y0dvMWFZRVJQTEF3ZDArM0pRZzdiODJqc0NXM0hzelRHcHdXeFU1cjgrMU90Y29mUFUwTGFpalBhaWllSlZxMFMxNTZZOE1aUHIvS2Q0YkxTdXVZandmM0FJTTQxQ0RnajcvV3BuVHNlWWJwRjV1cjNDUWNVMzcybXJQaWFpcEhmY0M5UzdDOXBzQUk0djlaREdoUHQ4OTZVQTFtb3pDMGhlcThlVklNbE9pRkx2bXlvOXN5ZFp6S2hFclcwMjBKUm54cW9MbFBiZXB1K0g5VGJnRUQzWjY1WGdqYWpjcll4Q05pWVlUd2VVdHVUUi80c3FQYkJHazJObkxBb1Z0eXE2L3ZaTmZIdW05ZVpDWFFuTTh0WGFjN2t1ZThJTDFGK3BDYjZWNUU2TGp1SkxHQ1FYU3JUZDRGRldSWGIrL3FiUkNaNUs5d1pWZHZBN3U2YmNlSlNHZ1R1azJMcWI3ZVRrL0pyNXVnNWsxMmthZ0VwcDhYRitmYmllSzM1Vi9Bd2k2RE1HTlNsQ1BBei9XK2JoT25zSmx5SlVlRkNnMWFGa25SRWpBWU13cXVDMU1Od0hoN2ZVZTNhekJUUkF4aU1FVklJMGlqR2d0VG1rbXlBdmd1cWQ1b1J0RDRueGM5U2ZLY0htTVYxcGdMKzkwcVlrYlZtVFJXYzVyVVBkTFJxQnEzUklGUnRNYjVESllvVWpSeWpQSFUvTGVUTER6ZjNjWHZ6VHZMQmFuRFF6Vi9SR3dtSnRZRTBVbHU5UFhYUW5zZnNrd0RablJSc3k0Q3JwRU1Ed1FYV2szcTZiYWlPdjdkWnE0SlVlanBkbjQ3SmZRNlhJMTZIY2xFNHp0bEJmdTdMbmhwazJsdUJYRmhxYmIrb3NNQXJjeDhKeEtSRUZkU1FieWZONWNNRW9ocmFxL2dtY3BMbFNuSlFJMDZ6MklYK2EvR3VaVU1wOEVpUHFnSFdoakhlMUZ0WEhTem9IcjRQNjdOYWlPVHhEeGVkV042aUhNeDc5RG5kR2xRcThKTHhNbnRCTHNoVHd6MFBRMHA5QUV1dkNzMWFwQU5lUkxZMVczQW9PdnlaUHcyOGtrY1dFK2kyaU9CVnpPdEtwTU1CclZRdzJha2RuRnhDWmxCVUZDL2NHWXJzb3kzbWNTeVpGRlB0MEZ0cGtDbnllMmlJbUV4RHFkQm14SWROUXRudHBmeDdyajFiS0xlNHVlb1Y3clVvUnZ5Qk5DVkozYjBIUk9KS1pyTWE0UEdLbW1zVHpsODRsTlVndzZXbmp2amU4cEhDemd3Nk1aRmRpSWxYRFpta0RBL0lHWnJGMmhKa1dudzZTODhFZzlMRElkRlJUeHhna3c5bHpTbDZzQzMzbmd3VWJuMzNLTGpkMGU5TmVUNmFud0hHZWg3M1NnWlhPQUIzM0lraTVKSTJkWHRPcngxQ0llUHIvcko4YXBSRVpwUmh6TzNHYWE1NjRMaW5Ob005dzJOc3VBcjh1ZWdCcTBSRXdvUDQ1QkRDaGRuVW13ckJyUE9ZOHR5V3hWQktNMkdoSFBYZzc5SW8vTGs3UUdpSWk3amR4VTFtZUx1bGE2b3hCdWwzdEZ0cFJhTUNldTZKQzZLajlPK2J2ZDEyMEZTejNyQnI1VnNCcFZvWmhDQ0hrNURmWWZjNHpTeUdaYnlqWjBUWERiSmtPTXI4aGNUVjc2dmYyZHhMaXJCY1gxMVN2dHBmdWYwVDl6VjJ4b2swbHl6SklzNVNCcURpNy9tZW9pSlNVM3BidXdyZ3RZNEc1NVFSMitTcHNSS2J5U1VvemFCSnNGTWw5aCtiRWdLbWptRkVrc01RL2dpZnd1bXBNV0Z4MlZtaG1uOHB2ekp4SlZYOVcrZzJPTHhEM256Y1o0OUpmMDh2R1dnUmlmTXloMTl4NHltR3RrQzc3dU1ic1drcHRGZFJwNGNWNE1ac3plOFlVQk8yYUVHVFBScjVRTkxqeURyN3ZuUVFjRkVCQzNQbEp5MEdTNjAzMjhDVjRzWnBqRXRQVTZKTk1PcW1LSTNnU3F1MWxFMW4zRFBpM2Z6eTlRNjdlL1dPQXNXR0VtU1BOb1Z1bHRrVTU3YzFXMEhOUzQzNk9PaVBqdk9JR0dFWXpUcmNRbkRKWlVNbDgxbU9Gdm82SVBtUzIrQ0MrR3pNZjFrZkhIMW0rKzBLMDlPMzlVUVNtTmRicTNMemRSNHV2dTYzQVRXNVZZZGRhMXNoSUVOTitYSmlYeHliKzduN1FubWlsd21DVEFQVjEweUxCY2J4L25hVDdTWjRkaWt0KzRDMUk1OTRyRmp2anBvSkVPREJnRU5NelJvRUhDcG1PRlNPYjBiUEhSY0twdmg4cHQ0cDBCZnQrUDNreWZiNlpuRWovUHRRWndidStWU1NZWUc4ekRROS96T2h5eG9JTEswY3dNdUNTNlZaR2d3RDRxVEVIb2J3WTRsbHA4WXAxemQ4MGpmT1VIRERGY0ZPaXFCRllxbVZXZjY1eitIZ1l1R0daYVBuWjJkbWRkOUlxQ3FibTF0cFpZcE85Q1hoNXBvTTVQVWRCZi93UmpUN1hibkRFcnpsZGpuVGRWUXd6M2R6dFVualhtQlBrQnh4TjUvNXF6dXg5WVR5THZuTlBQNkJwcVIxUmd0T2JhNHdiRkVqaTVsME5nTXkwZXFlalpSL2t4RVZOVmF1N2UzQit6dTdocGpmSnU4aTUvY3ZWNXZIaWxqVEY1YnpYZnhGd2VEd2NSZ0J2cmVRTjhsNXZuNWJLZzBXV00yWVo2TzZqZDhocElDWStQUGNwYXl0Tll3Mi9yNmp2L25DYytzSjhCNFBZRjhPdmIxdG1iMURkS29mSXVlYmk5UzNPQUlJckpBS1lOR01qd1FXR3Z6WDlQY3RkYUtTRlZWdlY3UE9XZU04UzF6c1dDdExjc3l6ZldacEV6WTV4TTR3VG5ucnpzM2JRVTRYd01sNVZsSUxPOW54N2RKcENmWWtBS29QclVwWWFwT3gxVFBiTmZSaEcvUE01aWJZN0wzZGR2UDJEemx5VTlsRTNOWTZqRGdzZU16VTVzS0o2R3ZSTjZXcVFhaksvbGJDT0pMeHpmTThFQlExMEZCZDg1NUJuRE8xWFh0SjdGbkE5L01Dd2ZQQm41T0EvbGNUNlRTUlQvN25YTkZVZmhlbm81emJrNHB6a3F6RE5PMEhydXh2RlJIVmxMQW9XWlVvandnelhWQjNmenQvL1BxQ1FoajJYOVRHTXNMaktVU1JNQmlGSFhIRlRlSUtsNTRZa3d1REZMQ0U0bDM4OFJFU2FVTUdqVnArZkJLaTUvbGZqWjN1OTI2cnYyS2Jvenhremd4UUIzaHA3aTFOa2tEcjFaWmEzMFhvTnZ0K3VYZnozN2ZLOWtNczRiajBwOC9UZDZKUER3TnUweEQ1QUh3SlFXbUo2N2YrNjlCeGNybFFQYjJJNjRMLytvc1YzeUdKQm9wYi81WEovSE1qcnc0eU5IRkRlSlFUZHpZcEJJVU03Ly9LVmthZmt2NjdGSUdqV1JZUHBLNjRtZi94c1lHc0xXMXRiT3pVMVdWbjdKSkwwcFN3bC8wek9QWmlVd3llQzVhVzF0THRrVCtGTjk5NWs2OWJtWUhaN2NscmJKK0xtUWwrbUNPcThmRURROWJZelJEUys5YUhlaHRuMWcrVVU5ZzlPQlo4c1RGTnA2YTM4YWRqOEdnTGc1NFpuRUR4ZmdpREJydENoTk5vMlRWZUZtWGxvYnBVZ1lOTXl3ZnlVSlExYzNOelhUZEwrRzVlU0FpclZackpoSFBBMTR5K0w1cmEydUpqdStWQkVneUZZN2V1WnE4TjFHOTloZEhrNjRiL1MweUsyZmJUOW5OY1hkUWVDd1FndHk2U0QyQjFGZmprcXhqQkNjL0s0V0VrMjVtRnpmWTBYY0tDaDg0bWVLMzVDaXpVQ2ViWWJxVXdmbGtodmh0aHZ6NjJicnBlVWFhNjRQQklMazd2VzJRejFkVjlYcU90VGJKaDNtU3dkLzFYaU92ZEhra2RTdHgydHhSamMzdnBIK1BkdGoxOVYwL24rWUVBV1I5UExJMjFVd3lWK1pSOVFUeXZvdjhkWVhLUlZFenM3Z0JrRXlqZVRCVU9tNmpUNlNpRkxyWWFCNHU0bWJmb0hzKzhDTWFsbzdrTUhYTzlYcTlyYTB0cjk0a1F5SXArbjdlZTV2Qldwc0V4YlJrU01TOS9lQzU2TnExYXo0VzRTblA4aWJGSVdXcnVBU0hvL2NuaWtQN3dlM29Vdm5kcUcrTTNDOUh4aGwwUjdjVk5kRUtqVHUydzhKZmhldVRraUdMZTR4SUpmb2F4WkVMeG5jYXNQTUQ5bmRMa0xoVC9BZ2lTWU9hOXpvRlJ4bjRad01KM3JINmZzL3RrVE4vcHhRNzh5YUJuNitlQWRLNjdsdjZKVCt0OTZuTkVaTEJYL0hlcE4zZDNlUmFQZnBnbDRtOW5UbytMeVVzdWlxeGtraXNvamZwZnBsSDA1TjFpOVVUR08vcmxSYVhLVmZKQTJzczZnMkdSWW9iSEUyRTBWbWFzMStuMEtuNHlLbHgycm5vVnhSRHJWcm5SUm9YWkkzeklFUW1vZ1IrbWlZVlArbExLZWlXSEZDSndqekprSzU0ajIzK0ZNWUZ5T1NRc3BWNFhXNE9kTnRBOXZVYVpwVVV5SDMyOHlVRFJIZE5pVnVrbmdDVGtrR3orQUFUWVFUUFpjY1dONGppNVFnaW12MDZTekxFY015eTROa3g5eDlNcE1CVVFXek9NbGN5MTZCUldsWmtYQXQwVTc3Z3NTdHBLLzNxV1orNk1tM0lKczNlVC9xMHVrODA4dzJTWkNCeVJTNUpOQ0x2bFV5SXVVT2FzWXJqUGZyajh6VjQ2SDFKZ2I2K00yOHBqY0c3MFdMcTYzRXNVazlnWWp5YmNxdXZ0eGtGRXlZSFl6RGdqaTF1NEYxazg0a2trMmFPWkFBMXVIcHBBWWM5V0J2UGhqU3pmcDI0R0pBdTFlZ3FRNGQyMEdyRVd0T0ROTk8vM3VCZ2NOYnhrOXhsbEpDQ3hEN3ZxTmZycGVTTHZFRmltNXhDK3JDK3Z0N3Y5eWVzOEptUE94cnJjcXNYamxOQnhnN0pEdVc3ajgxQzdjck5uZXlJaWJ6Q1gxN3ZOZFVUT0ZvQjJSaW5sdnJtZy9HNVNZbDROcTExYytSV09vcklSS2J0Qk9RTjNjbXEyNTRTNlZqRVV6bXBGSVU5NVQzREI3QWptTVhIdGtKZG9HdFVqOHRmbldZTXAwR2VYWmU3Vmh1Y2N4VERjQVFHMmNLZ2hvSlEyYnlLbmpLdmMwazB0dFFnUWlFWVMvRVVmRUoxUUd1SHlyZTFGSUpab2ZpOENQQ3EzclcwQUlNaC9HdTlJS0txSHpNOHhQV3BOeWphbUJ1MFBxRThwSFdQcnZKTWpid2thNnA2aCtFaDlIR09RaEdIdGFDVTRBUkhxTEpJamFtUVF5eWNHVE13UnpJME9PY3dxWENuRFNMSDgwQlowSGE0ZERLQURSbnc0U2dBQTk2QlpTbEtEdDluN3diRmJvenFXN1JFVnlnT0tYK3FROEJTMUpTV0ZqaWhocFpRQW5jWVBzSktuOHJCTHZVTldqM2NEVnA5YWw4bTFXdElkeGhlWjJXWElWaURPcXlsRm1xaDVUMEtFdXcvVVp4ZzllRWQzVHNiRXpwOWd3c0IrYWtPQkRFeGpjbERrUldraWw2MjBCVDVrUGFqSENRM21ZUmd2b0pwc1ZmU21TRHVzRUxWd1J6aVhOeG5tRlM5RmdkcnJPOVJsdEVxYU5GNUduN0dmcXFENitDTHN2YStIdTR4TERQdHE2QmRVMEt0eVUwUVB5Z2ltT2RrWmNsZjFjSm8xS1FMQ25sZDkzSmJKOVpVdzJFTk5Ta0tES0FGbllwRFJxWlNnSVBYYVgrSnd4anZTRGVOTUxTMHVyVHZzcDhyL2kzMlN3cERrYng3aWxaMGh0RGxNSEhtR3JMSjZzY2N1cGhuRzRma2lWVlROclFLUm5IUHlkb1N2NllHVndGcGs3aUExcXhWZEdvNkhUb1Nkd2s2VkJtV3RLL1JPV1JYcVh3K2JVbWJVYURSUFVmZmx5L1BsbW5BS1lWQ0wzSkNxaU85UjBld2lva2JSSHlvY3REbVk0ZEw4Y3NuV2UxVHRWaE56MDIzRkZleVZvL0x0SnFPTUR5ZlI1ZzJPT2VRbitrK2NlYkdDS0lwYWJmWTh5Rnd2OUQ2azVTVVZZazZUSTFMS1ZsZFBnRUczUEJFTlV0YUJIRlVsaUxPWVB3dGcwM0hhc1NZaTk5eG9pNFo4MGlCV0tSUDNSb1ZPSkhJT2RXUUZtQ3owdEFPUUN6RFo2VFJUeHFjREdPWkpDNU9Tc01lY1VlZml3bnhTcjBDNExLZEZpRmFYTEo1aDVaR09qRkZYa0dIOUVEcVFGK2VvK01YL3BxcXpVcWtyNDQ2a3ZKRXhBdUJFZzZvaXpBQXY5MmsxbkRMV21xRDAzQUZod1AzdkxRYlRtaHdINGlaOVBHNEY3L3VXb3dMWGxSaktBekdZQVFEZHd6V1lDeldvdW42SWFzdjhwaEVPdkZnWUwxR3A4MjZZUDBPUTR2K2drRTZUbWFIZldKdW80WjR2bGhFRUV0dDRxRnNPdHFmNGRuUHBrMGVzUWExbmJscnBFR0RFOEVrVlY1eGU3UjNhZmU0OHl6dEdHeDNqdW9aVnUvdzhYTzBTOXFPMnVGcWFoZFBMSFk0eGIwOUVnc2hCOWdodTl3UkNxRjJRVEl3eENZQnNoTDJGcXFpTFd3bVZYU0Z0V1JJS0cwZFdSRXVmZGF3OTI4a0s4N3VhMnh3R1NCdjZIN3lxdzZSQTZwUEJjZU9NVk9PbW5YYUF3Nm4xMkNGWjFuOWI0WWFySUxrVFZKb3d5RWpzenI2WXlGVnRnSnFWbUhmWWdDSGZrVDdjUTY4V1YraXJYZ0Nta1IvVnlBV2xMR3hNOGllbC9YbGYwOE5yZ0FLb0tieXM3T0Z2Q2pyd091NlIxREJjOGpuNEUwbWs4c1V0ZWpiVU1kTjVRZDAxamdnVE5QOXVNbFVWbWdEaDJBNGlDbFR2cWdCYlhEVUpYZ0tHeUdkV0FtYldmMXBORlMwVitHUVhSUFl3eXRYR3NzdVhQaEQ2aHVjSVV4MDNpZXZ6Z2dUYXNjRzVqMkdHNHhYTG9ubDJRNm9DWG0vZG9WaHZwbkQ2L1VHNDZocnNOU2FiVFpYTU5pYVE2VWx3UTYyTFlaMVVKeUllYlZhWXl4MUdYMVRLWGdYRTBieStGdURCaWZHL3dOVG9wQjdnT0lGOXdBQUFBQkpSVTVFcmtKZ2dnPT0iIGhlaWdodD0iOTUiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiLz48L2c+PC9nPjwvZz48L3N2Zz4=") no-repeat left center/contain}
+.logo-mp{display:block;aspect-ratio:250/101;height:46px;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPoAAABlCAYAAABk3P6rAAAZCElEQVR4Xu2dB6xEX1HGB0VBRUXsoFhQxAJWrIgVLAl2MSpWNEYNVjTGoFHUqGD0b8FAIliwxIJGRewFFQsae8EWK7bYsKAoes1vPV/yOTm37r63+96dL9nse3vvPf07Z87MnLl3GoYhCoXC7caL3O7qFQoFUEQvFHaAInqhsAMU0QuFHaCIXijsAEX0QmEHKKIXCjtAEb1Q2AGK6IXCDlBELxR2gCJ6obADFNELhR2giF4o7ABF9EJhByiiFwo7QBG9UNgBiuiFwg5QRC8UdoAieqGwAxTRC4UdoIheKOwARfRCYQcoohcKO0ARvVDYAfZA9DtHHD7H4BRpFApnw51u4ZtaIOULJ1qU6y8TEa8UES8dEXex+Pb/HhH/ERF/HxH/0P4ew1w+hdsB+vlNI+JvIuLPbmqVbgvRe6S7a0TcPyIe0L7vGxFvHBGvHBEvuqDD/jsi/i0ifq99nh0Rvx4RvxIR/5qeL9LfTjw8Ir4oIl4nIr4gIj63SYdTC8lF4liR9twQwdTw94mI94yI94iId4mIF28F/MuI+MOI+M6I+IuI+OuIeF77sIoLrO4v2Vb7l4uIV484pPlmEfHBNkH8TkT8aER8V0T8bJIgivS3A/T7N9gYutG4iUR3IkFwOgQSPiIiXq/1xi+1GZhV+JebGH4sJCG8dUS8ZUR8VER8csRhEmEC+ZaIQ76adK6b8L2+zCvPknumtioZa1c2z7/37KnLB5aUMefLM28eES8RcVgI+F7TLkvzvTb0GvbSoY57YER8VkS8d8RBzH56E61+bILYvQ7NGBts7N0hMh/hwRHxQUZ6xHzEu+84A+GXDOgl94xh7Nm5CS1PzD1kyWzqnrXlA3Nl9Lrl/p/b5h3TpteGm0J0ddTdIuJTIuIjIuJeEfGDTVT/6Y7iTHXzjljSKXP3eLrky4eVHYXNu0XEV7QPq/yXNwXO3EA7FqTPduXtm6j5z21L8RM24SCRvFdEvEW75+9a2X9uwaqH1PSOEfEaEYd0/jYifqM9zwQ4BZ+YkYbYDvH8HZYv95AuEyc6FRSlpEs9kMr4TOVzz4h454iDHgZF63+uKOODWt14jvx+uE3m2vZNgTI/JOKw6Lx8q8O/RMQfRcQz2vdlAK37Dfk8eBiG5w7/hzuGYbhnKvedh+Hwuc769PK82zAMjx6G4XnDMLxwGIbHWLmuony0y2+3dsl4Rsv7gcMwPGfknmcNw3C/kXajjZ86DMMLRp6lPx410+YPG4bh2el5nrurPffwYRj+YCQPwLVHjORDWz9/4tmxMtJPTxt5jjQpE1DdH9vyV7nvP9Gmeu4Jw3DI5zrHZDevsxdgohFEChqKwQb4voc9cwpyKw3/3touTmQGBIMDPNMmplOS/aE2EJlUGJT+DSCyJkiu9+7hep44aXcRlDT5CPpfv0EM2izXTfUXlDcTkwgDgT1dn1R0vwD5PJ/8rCOXMT/LJAhye+k36u71FtHJn4lRbarncx3UNkwmW8fTyZ47WUInrowGjFZxVkd1VG9Arc1/DdnW3Kty+DP3aSsugzYPtrXl9vsholZBJ2Ee7D4Ae8grlsr+5HazEw+CMmnRHyKEyPCgREJWcr/HAUlEGE9LoF4iktIA/KaJnolC9deKjtTCYgC5lK7KD7HVfkhZwCcS6iEpzNFb0TUB6hrP8ht5+ASgfjllv28aM5seOjGpc3oaaI9srU2nSfw5xQruZESkRfR8XNsO8M3//O6i5dbJxaUSEcdXhi1tqTQppwarSMAKR9lpu96Ag6gMOkhJOZzEkEZ1ZoJ1gkEAiKvyQjZJWT0icZ+vmConv9HGEI17chqUGSlF/UxZRWKRRluFLFo7kUn73mmyIG3SpezeNoAxxipN/Wk/l2RUP8pNur12p73UNi6Bqsy0+5YFY8v4uFGiu0Q+BhiDglUxN9QS0vsz+psOhXQM7LGVUMRh8JD/Gn3AWLlIg9UQkO6xe7dMpLyiMmAd1FerodoCkdsJrQGbCQj5epNdLgN5ch9l8XQhlq5pIELEvLf2fFRGrb5aoSUKkwfkY6zwnfUMLvEAnidvLSAiMH2SyUE7Se+RV3T9rrGjNsvjU32t56VjOAvhTzZjnGCVVwOgaPNBor/Za9JJmXS+Qo+RzKUEH1xLRF6RngGFAmZNXVkhGAiu0FLH89sxkoIr4BBZVUd9u2gLUAwpP91DfbwNJGK6YgyCQEDqoQ//8yxpAtVJq63IqbbWCk6+khq0Iit/8uyRAMIy0evDBNHrA8YF5WKMQPxMSBE9l5n7vR/yJOh1YAJw9FbqMYnL23/NGDrJvZdiXpP56THNVIVdXPZL/f22EYcPDgzYsvFMw7Qll9RsFrtfM9V8XzPNPDIivq7Z3DG/kD4fHF5+ISL+vPm+v3vEwVxDvsqb/z8nIj675YdJ6jeba+xftTIBTDT3bvnibovJh2cdmG1IFwefPz6RWyVmIUHtwDf5CP/Vucd/c2DeEl6qmZw8LUDbqY107RXbQ6/QvtWHv9/JG1dkoDamH3qmTdyNs8uxwLjB3PoxEfFa1qcOt4Nz/6uksmEmBDlvfCJUT4B5D5Oul/k5E6bJP0nPU75ePteCSyC6SP6w5s3mJPeG1mDCSwl7Kx/AAMEHnYMoDHh5sL1Rc2ahgyCVSA5kI/3aiPj0ZKPFVv+lEfEJNpi9c7GZ8hGYNFQ20u05WPTqxG9MHkxa37/AqWMKkLFHEseLrRhRtKGg+vTqpd/Unnou5/VPnbxfNv3GuYK1+PrWt7l96RMmb3zUfaJlrGkSUp9m+7zaERfpDG+XMej5F4zecQZcAtHlxvrEmfr7QBOx+I2OzKsmHf0BjUCs5E8yMvIMs/VntOvyj+cbJ5LvjYhPbN9f1dxqs4ThJOg5Vnj5QI8kAvVmorrqk1Fjq3cPDH4/J4AT0ByQZvBKBEvyykRishpDz6Px0Y3k9DVlpU+R3lihf745qzwrjQ3Gmk8o9AtnGhxaePJEBMk50ejwSUPQ85KKNHZYiM6GSyA6eJyJy3MuhyDfI2LxTadDblZJBsPjm6eURHVfxbn+JSm9z4s4fL4wIt4kIp4QER9tIuaW8vUg0ZdJCrJzGOfcELkhjUstXzPjmeaDfCmyaEtb36ORyb0PkcaQsJ7bRGc8DhHXOWsAKDOS3EPTZEkavgUBEJ3tEhABObfAFhAi++qOl6HuA1zD4428mNQAZab/kCqz9+PbpOe1Fcj3XQsuIfAEe9p3bbVdQqIeXIRk//zNjeyQXORnJv+wtlpzQu1pbRIQ4VwE50gi17mPSYP/dd8poXLjvqqtyCVA/vy0CQMZ3UQGA5btFkc59Z2J1YNEW1ZbSKN2hTxMqILu+5BWBnQelAWpC7ya3cuJRJFNkwQuyYjuAm63gNXewf6e7ZpITr6MyY9rN2ny014eqQHQNpT5M9v/rhvheLQmIraajEEkRTC3xboarNQin/L+bD6ZMnUtQbZZop3FfCS7rcwvmHmWOpqgVUXbS71l8steYsdC5ZYWfkkb03audefvnj+Cu71izchaftrE210mIDeP6TrPo2lHu823/AJcay7znSwn0sZn89yYUw4abjT0pE8/SUOuPNCcy+rilgGuuy2b57N5jPJS/54dHVMYdZbmPmvs3WXXfQxULtKmvLSn+zCo/mf3jlsyqK7yHh+w2d1xC9zt0F1lqQNmGsiaHTDGoLToZA0iOtG9oY6Fu08yiHOZx9o+Ex0Hjx7RfTIYI7q3u/uTM0HKtKm24Jv20//+rDvUiOhq6zE7vDu1ZC+1Xh7uV59t/eSFXR/S9vpYZXBbure/6ib4hC4np54J2J2OvJ30O/06dpbgKrn1/9K+toxGJAetHBmnWDXpbAjAbDrmmjgHJ7sGMqSfkwimMFU3Ob3M9QsDzle0MXuu39Oz42pFVz2zUweEHTvQInA926LnVnSXLCCgnGGmkCcquRbPgbTli+/tiuSwpG7k23PWkkQzBfIeO4wz18cnvX4uZZwUEihQpCEnIgx2csxi+aB/Np/MgftJI5vC1qaj/SM2X/Zm7PnZk7H/+8aIeD9T6kzBtfDuH4CCBjMQeoXHtnSJWDOnsGGf9z0t6AZASdTb+/1AOxbqe1O/jz3yt7WCo4+QgkxA6fXVbb/KMVUCe2A6Q6tO2X+omS1lMVDaBPvgCDGaZtLF1yDvT3XvjzQbOPtz9vrsq9GEkwd7759qykr8FjwN6vxWrT/ePyLu3vba2Nwx52Hj5qgo7ZS15QBlKxGCyJd0yJe9Os8TjeiZrY/JJ4Oyo7thDHBkmuO36Axom39sz6MMfsqJgp4cjXPFjNNARuGFY8sbWk1QuHBGmE7PDifZbDUHd/LYqugTNEmg6PvYpryh/FNkH7Pv4uyDckaDFzCwfrEN3DminwsQQee2x5xYjgXaby1Aa/LQc5BQnzXw5+fO2GdQXtnYyXvt81eOcxFdYHCjDce01BvcDKx3ijh4q71PsolmEvsksHZCWAIkD4AWFnPM+zatsTttCHlS4X5WD8id7eU+6RHLDhv+pRF9rDynLOfWPKbKsKR8W/MFbgbskf88GvYOzm1eU0yuXiMBZnREIAY/YuMnNZERyC7unlu9v7Pr5lbI6w3CYwr7mTbxYLKT+U1lAph7EPWx075DE4FF8rEt0xLPq3NgbMCeciBvzWOqDEvKtzVfMCU5LMn72nBuorMP037cG8b/hhR8ID37RfbwEOe7G+mxgxLCiW/Zf4nSyirqdlq3k6+FSIv0AeFJ6w2aTRY9A3HiCNNEvl/ZQjrhacd+XmVycvfqipfVKUQ+tdfYZDKFrc/6c8fmu+X5wgzOLbqjLHnttk9fAhezNLjA60bE77b9IwREoSU8qnlWuYJvrVIOokNcHCFw81RcMpEev/gnd0TuJaKjgOcXkWSZHNY8B+buP0a8nUu7cANw7tkTrSxeYdJ2zkEroQYfoi4KLMiNppS9PCSH3Lgn/mSTAnjLBhp98IEr3W2ZFFAQIiEgshPjHW0zWlqdguPAzKs2Ta7v25aKb/LXl/fWWpAPbUHgx9dsb5/hUAVadLT6c+ItZcaSwMkuJkS01mibx7T5DiZA3D3lM47WGa07Wu8lQBn7dq39kGh4nmCQrqgsHIszecbJLilvsxyUYK5c+cyvHCSwecqRQrbhHM+MZ2XnXQK3e3MmHscbHFs8nJDsse6dNVcHtyUrGMKW4ASc76aOY8EVsbHLB6BnD8YJpfcs9aaOlKl3ThzvM/wTxmzRXOvFDlBa9DnOLT2PSH7jeZ3/P0uwhjNx40ryvZJEFzSQOk7BB+TxtLRDPZCEvLeAvLbc44nBCpFwB4Wo8pBSBJAx11sneI/sOXgiGPMAm2sTRWpZ6jCj9JhwvB65Lv5/L1qroqBOtQHIQTIgaY4b1/Mo60WWoexMPFMeiioP97hH21w71vWRwCjnbhhmfDqVFWVLaCUIj6smZGZVmyOvJgMIolU0e6ppkClyq0sIusakgVcZZcbDCgnBXUCXtKsmKwVRXOMCK2mAiQu4+yjkYhV3IqncHmBTYaQ0OcqFFPJ7BNQcCok+kwSga/JC5LnsIkx53AUUqad3D/nyyfHcSHvtBLik/Xd1zyVUVquKhxvaWq5MSvc9dkKzIjFgcWN098tMeonSfrjCyb5lcvK6IXZrC7D04IMmCIU6dtGZVVvXqV+O6eYhp3TgRfXJ4n0OgigXWo+gCmg/33pBSg8vDeS+St19cgJMqN6O/K1yT8V12zpGdvncOSudBywDZm1MNpU/79nHRFHAIPSBBSE0+HxiEESATBpWGsUvI/+l2w7fm+vgCFgbEjgf6uhNFPiD59XTty5MMqz+etGDl03BJdUmEt81MStdn6DHtlQ6XcfKng+BaJLwNsyx7CjD1rFxzjF+MXlfQkEgnVYACLeGML3y64QaaTk5NWCZUBi0iJ9cR4znw++sPCKfnz7SYPRB3jsosaQ9VT8IJ2wJB5xji4/pOXI00jHJiXLRDtQVaSGnr2Oe/tYV2rR3Msv7VNsl7c2Bb496bZZPNYK1epwlfbGbe87tMCNHGMxVABMYYZ9kG94CnFc4YIDJ5lstAXnNYQMnagnB+jDtkTeHHnBl5b1g2LE5jCAbOfcTZQYTIC9UxNMNc96XbSiczIJEUvHwTF/cTGBLzZ3cp9BLqpcimAhK61fbD/IQ9PBHmORoi6dGxG+16CsEZuB/RZjJ7rweegmzZT4IA3QwRCANyuPhlQB59voac6DMcyo3fVPYiHMTXfbdz28uo4DTRBwWOQY6rYR/OQEYGZB6lTIDx0NPYRcnosiPtwMqkJqTSXjaCQx67qO8pNM70TQHkRy7Me6zTBaAQzJ8wFK7ew/PH0nDI8QCBW5kkqMekFqvnGZSg5Q8g9+A/PsdnEYTsLePlVmRYHrPqv17ASE1QeWAkkteelgYwbmJDuhYfMA/tZWRwcWJMK3sumcLcMDgOCJOHUgLxKZjcLlPPP+Tv96tjpcbYafxdCPAJK62+Ngz8LdCJOdUHhOKSI6TD29iPQW00mapQPHNBJyUuIfJBUcdkZmjsgTMxJUXaYdQSnk1B7wtVOBoaM5P6AVO1GSkdHkDaYYmDtIGujdPWIUVuASi07EMFt4pjp84Mzex21nZcZFFzNU9W0Da8iFHpPy0NID0Px5k8p/HSwyxlgM1nHXGx34L3EsOKYGz14oZD8GIK4b0MUaWJdDqqIkqpyWPQBGGGOtMpO7Gi5RCPAC2I5wjp0wQtUd0j2bKPRLH3SWZbQ6eiQ6uEzvfycs5bpClAtpe11SGP13SGIU+LoHo3tFEZWWg4YYJERAvcYXk4Ii7v66BntM3K/XrN9Gc/Tb/A1xnITWiNd+aHHwAL4UTnL/ZDuAmq30/g5e6LgkyMQcRgWOzwIMceuANib7swTkYBDRJoKfgOQgqMNn5PVrJtXdWmOUP7xSQCYyJxLdIiPzsyeU2zDUkG+IOAG9nXI0Vwpv68QwBKMAx25v9YoEX23Xf4++tdlMMWl8FanQz0CnLd6zG35/HRu7vBnenFrcrbym/a6XdlIg1AW0+tmzMdVlzjiWC/OR6rPb1FxSStofLyg4z/pZUadT1YkryRauf36nG/3KHzWZBrB+kifYeExrllo1feUvjv6Wt6plhuAjz2lhH+IBwl0gcN/L7t7YQdMszY6agTHC87tx/XAOW71PEEHOiu+tpD952MhPKtOcOQoqv5440KrcmCNXfJ4oxnwX/3YmeX2CYnZpkflPemB6PdUzaPdkvvQHcocRXdwaOQuzmOpyKwFNt03OQYTBCYo+86j73+ArkN55O5TGXv+eDD0AOVph99fOBmXz4ZwxMAL0XG+ZQzG4fR0KQD4NWfT/gwuqdPfMcIr+H297aVvXcha/o7gvu/s/5tBQDCnFvLFSySLl1Aph6nmuQF1FcZfQVSQMWR5v8yuJjBmBPdPf3oitf2koxy3N+bC1Ymb3cAs9BRJyC8nvifdtEu7PaM/HyDGnRFu7GKqL3wm8j5pOPr/46+0DetZKve3vv6Jg6d+CJObiDCWGZ/E0e/kZUgPmFoBAobQi+uPQ89FpgBeDcN6YylHYylYFemQgztcW5Zgq0C+9rI28F0eAVQij30FhzJh2NONFX52z+KOBQTso8h1IOJ5ixt5v2QJvwPP4KWDb4n1cfybSnwB29CDrUhbP9Msdhf8fsWEq3E+LSiS5trDodDe3HRxxCDytijAdtFBj8eIrxSmW+GfCYdghqgOmIb57rDSa0wwx+XrLH4CUYA+Ge0cajrcZs5LZp8pIGWhpwBiphhnlnGTb6U0dpmSL6GsyVq3cd5xo0/Di0oMmH0ISq9rbEXwGbvNoFmz2x9TKm8p8rW2EFjrHfXhd8AGHX5oMDDA4dH5oiwzrpWe18tRUUO454dTmcMATHcywHnszI5Nakgz2a1Rt7fI6Gc11YQ5Acmw+Mxe4TiIKDHd5BDL9vaj9gbsM85uG63PnJMRf5pnAi3IQV3ZEHsfzPGVw4WGQ3SZF6jrhjcDsw8CivAqs3L0rA3dZj1a0h3FqQNjZpOcmwbSGe3VW/elm4o3n04dhEm+R2l5sxv+MExYsgCmfETSP6FOnxV39IE+shvb9Jcw5rgkVCql9rseqe3t6yklfGqZXqFIDo3x4RD2jbEKQIPAuvC+SvePZC72UZiOw4z1x1exRmcJOJLvRWTn5DwcSrdu/bfLeJNouSin331AovKYB9PPtQXC/Zh6LcQwHGSppf8XOVq/cY3PvuXOCVyR/ZTgpymk6vsKK9ENdPrYQsbMRtIHpe5cHYCoJGGmUbZOeb/+8ScXAF/p+IQ+RUXD3Zh3IAo6clnppg9gq07PdqCszSml8gbhvRM0616p0qnduG0prfENx2ohcKhSayFgqFW45LOaZaKBSuEEX0QmEHKKIXCjtAEb1Q2AGK6IXCDlBELxR2gCJ6obADFNELhR2giF4o7ABF9EJhByiiFwo7QBG9UNgBiuiFwg5QRC8UdoAieqGwAxTRC4UdoIheKOwARfRCYQcoohcKO0ARvVDYAYrohcIOUEQvFHaAInqhsAP8Lxc9yEXVlMi/AAAAAElFTkSuQmCC") no-repeat center/contain}
+.logo-sep{width:2px;height:36px;border-radius:2px;background:rgba(255,255,255,.35);flex-shrink:0}
+.logos{display:flex;align-items:center;gap:18px}
+.logos.lg .logo-feb{height:84px}.logos.lg .logo-mp{height:72px}.logos.lg .logo-sep{height:56px}
+.logos.md .logo-feb{height:64px}.logos.md .logo-mp{height:56px}.logos.md .logo-sep{height:44px}
+@media (max-width:540px){
+  .ccl{grid-template-columns:1fr}
+  .tgrid,.rep-top{grid-template-columns:1fr}.logo-feb{height:42px}.logo-mp{height:36px}.logo-sep{height:28px}.logos{gap:12px}.logos.lg .logo-feb{height:62px}.logos.lg .logo-mp{height:54px}.logos.lg .logo-sep{height:42px}}
+
+
+/* steps extras */
+.step-sub{display:block;font-size:12.5px;font-weight:700;color:var(--blue-d);margin:2px 0 6px}
+.step ol.mini b,.step .need b{display:inline;font-size:inherit}
+ol.mini{margin:6px 0 0 18px;display:grid;gap:4px;font-size:13.5px;color:#475569}
+.need{margin-top:10px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:10px 12px;font-size:13px;color:#075985}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sb{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:13px;font-weight:700;padding:9px 13px;border-radius:10px;transition:.2s;font-family:inherit;cursor:pointer}
+.sb:hover{border-color:var(--blue);color:var(--blue-d)}
+.sb.dark{background:var(--navy);color:#fff;border-color:var(--navy)}.sb.dark:hover{background:var(--navy2);color:#fff}
+.sb.wa{background:#25D366;color:#fff;border-color:#25D366}.sb.wa:hover{background:#1EBE5A;color:#fff}
+details.tfill{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:8px 12px;background:#FAFCFE}
+details.tfill summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--navy2)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tgrid label{font-size:12px;font-weight:700;color:#475569;display:flex;flex-direction:column;gap:4px}
+.tgrid label.full{grid-column:1/-1}
+.step > div{min-width:0}
+.tool{min-width:0}
+.tgrid input{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:14px;font-family:inherit}
+/* repasse */
+.tool.wide{grid-column:1/-1}
+.rep-top{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:end}
+.rep-wrap{margin-top:16px;background:#fff;border-radius:16px;padding:6px;overflow:auto;max-height:520px}
+table.rep{width:100%;border-collapse:collapse;font-size:14px;color:var(--ink);min-width:640px}
+.rep th,.rep td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.rep th:first-child,.rep td:first-child{text-align:left}
+.rep thead th{background:var(--navy);color:#fff;position:sticky;top:0;font-size:12.5px}
+.rep td.c{font-weight:800;color:var(--navy2);background:#FFFBEA}
+.rep td.ac{color:#B45309}
+.rep tr:hover td{background:#F0F9FF}
+.rep-note{font-size:12px;color:#94A3B8;margin-top:10px}
+/* print area */
+#printArea{display:none}
+@media print{
+  body.printing > *:not(#printArea){display:none!important}
+  body.printing #printArea{display:block!important}
+  @page{size:A4;margin:14mm}
+}
+#printArea{font-family:"Times New Roman",Georgia,serif;color:#111;font-size:11.5pt;line-height:1.5}
+#printArea h1{font-family:Arial,sans-serif;font-size:15pt;text-align:center;text-transform:uppercase;margin-bottom:4px}
+#printArea .ctr{text-align:center;font-weight:700;margin-bottom:14px}
+#printArea h4{font-size:11.5pt;text-transform:uppercase;margin:12px 0 4px}
+#printArea p{text-align:justify;margin-bottom:8px}
+#printArea .ln{display:inline-block;border-bottom:1px solid #111;min-width:160px}
+#printArea .sig{margin-top:50px;text-align:center}
+#printArea .sig div{border-top:1px solid #111;width:320px;margin:0 auto 4px}
+#printArea table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:10.5pt}
+#printArea th,#printArea td{border:1px solid #999;padding:5px 7px;text-align:right}
+#printArea th:first-child,#printArea td:first-child{text-align:left}
+#printArea thead th{background:#0F172A;color:#fff}
+#printArea .rh{font-family:Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #009EE3;padding-bottom:8px;margin-bottom:12px}
+
+/* responsive */
+@media (max-width:1080px){
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy);flex-direction:column;padding:12px 16px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:12px}
+  .burger{display:block}
+  .g4,.flow{grid-template-columns:repeat(2,1fr)}
+  .flow div:nth-child(2):after{display:none}
+  .equip{grid-template-columns:1fr 1fr}.equip .eq:last-child{grid-column:1/-1}
+}
+@media (max-width:820px){
+  .hero-grid,.exec,.docs,.tools,.pf-hero,.g2,.g3,.foot{grid-template-columns:1fr}
+  .hero{padding:56px 0 80px}
+  section.sec{padding:64px 0}
+  .acc-in{padding:0 20px 22px}
+  .equip{grid-template-columns:1fr}
+}
+@media (max-width:540px){
+  .g4,.flow,.f2,.mix{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr}.flow div:after{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .wrap{padding:0 18px}
+  .hub.g4,.ch,.pf-hero + .g4{grid-template-columns:1fr}
+  .grid > *{min-width:0}
+  .access{white-space:normal}
+  .card{padding:22px}
+}
+@media print{header,.gate,.totop,.cta,.faq-filter,.faq-search{display:none!important}.acc-body{max-height:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<!-- =========================================================
+     TERMO DE CONFIDENCIALIDADE (MODAL)
+     ========================================================= -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-box">
+    <div class="gate-top">
+      <div class="logos" style="margin-bottom:16px"><span class="logo-feb"></span><span class="logo-sep"></span><span class="logo-mp"></span></div>
+      <h2 id="gateTitle"><i class="fa-solid fa-shield-halved"></i> Termo de Confidencialidade</h2>
+      <p>Portal de Soluções · Parceria FEBRAMAT &amp; Mercado Pago</p>
+    </div>
+    <div class="gate-body">
+      <div class="resume">
+        <b>Resumo da parceria:</b> a FEBRAMAT firmou com o Mercado Pago um contrato master de processamento de pagamentos com condições especiais para as lojas das Redes associadas: taxas finais com recebimento na hora (D+0), Pix na máquina a 0,10%, Point Smart 2 e PinPad Gertec em comodato sem custo de adesão, conta digital PJ sem mensalidade e atendimento executivo dedicado.
+      </div>
+      <p style="font-size:14px;color:#334155;margin-bottom:12px;font-weight:600">Para acessar, confirme que está ciente de que:</p>
+      <ol>
+        <li><span>Este ambiente é de <b>uso exclusivo dos gestores e diretores</b> das Redes associadas à FEBRAMAT.</span></li>
+        <li><span>É <b>estritamente proibido</b> compartilhar o link direto deste portal ou as condições comerciais (taxas, prazos e equipamentos) com lojistas ou terceiros.</span></li>
+        <li><span>Os lojistas devem seguir os <b>canais tradicionais de atendimento</b> indicados no fluxo operacional, sempre com a intermediação do gestor da Rede.</span></li>
+      </ol>
+      <label class="gate-check"><input type="checkbox" id="gateChk"> Li e concordo com as regras de uso e confidencialidade deste portal.</label>
+    </div>
+    <div class="gate-foot">
+      <button class="btn-gate" id="gateBtn" disabled><i class="fa-solid fa-unlock-keyhole"></i> Declaro Ciência e Acessar Portal</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+<header>
+  <div class="wrap nav">
+    <a href="#topo" class="brand logos" aria-label="FEBRAMAT e Mercado Pago">
+      <span class="logo-feb" role="img" aria-label="FEBRAMAT – Associar para fortalecer"></span>
+      <span class="logo-sep"></span>
+      <span class="logo-mp" role="img" aria-label="Mercado Pago"></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <ul class="menu" id="menu">
+      <li><a href="#visao">Visão Geral</a></li>
+      <li><a href="#gestor">Gestor da Rede</a></li>
+      <li><a href="#suporte">Suporte</a></li>
+      <li><a href="#condicoes">Condições &amp; SLA</a></li>
+      <li><a href="#documentos">Documentos</a></li>
+      <li><a href="#faq">Central de Conhecimento</a></li>
+      <li><a href="#cliente">Cliente PF</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="logos lg" style="margin-bottom:26px"><span class="logo-feb" role="img" aria-label="FEBRAMAT"></span><span class="logo-sep"></span><span class="logo-mp" role="img" aria-label="Mercado Pago"></span></div>
+      <span class="pill"><span class="live"></span> Parceria vigente · 2026</span>
+      <h1>Portal de Soluções<br><span>FEBRAMAT &amp; Mercado Pago</span></h1>
+      <p class="lead">Todas as informações da parceria em um só lugar: canais de suporte dedicados, condições financeiras, prazos operacionais (SLA), documentos oficiais e tutoriais práticos para gestores, lojas e clientes.</p>
+      <div class="cta">
+        <a class="btn btn-y" data-link="drive" target="_blank" rel="noopener"><i class="fa-brands fa-google-drive"></i> Repositório Oficial no Drive</a>
+        <a class="btn btn-b" data-link="painel" target="_blank" rel="noopener"><i class="fa-solid fa-store"></i> Painel do Vendedor Mercado Pago</a>
+        <a class="btn btn-o" data-link="form" target="_blank" rel="noopener"><i class="fa-solid fa-file-signature"></i> Formulário de Adesão</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Destaques da condição FEBRAMAT</h3>
+      <div class="kpis">
+        <div class="kpi hl"><b>0,84%</b><span>Débito Master/Visa</span></div>
+        <div class="kpi"><b>2,99%</b><span>Crédito à vista Master/Visa</span></div>
+        <div class="kpi gr"><b>0,10%</b><span>Pix na máquina</span></div>
+        <div class="kpi"><b>D+0</b><span>Dinheiro na hora</span></div>
+        <div class="kpi"><b>R$ 0</b><span>Adesão dos equipamentos</span></div>
+        <div class="kpi"><b>3 a 5</b><span>Dias úteis para entrega</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     1. VISÃO GERAL DA ESTRUTURA DE ACESSO À INFORMAÇÃO
+     ========================================================= -->
+<section class="sec" id="visao">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-sitemap"></i> Visão geral</span>
+        <h2>Estrutura de Acesso à Informação</h2>
+        <p>O portal está organizado por público. Cada bloco indica se o conteúdo é <b>restrito ao gestor</b> da Rede ou se <b>pode ser repassado</b> às lojas e aos clientes finais.</p>
+      </div>
+    </div>
+    <div class="grid g4 hub">
+      <a href="#gestor" class="card reveal"><span class="access r"><i class="fa-solid fa-lock"></i> Restrito ao gestor</span><div class="ico ic-n"><i class="fa-solid fa-user-tie"></i></div><h3>Gestor da Rede</h3><p>Executivo dedicado, fluxo de credenciamento e e-mails em cópia.</p><span class="go">Acessar <i class="fa-solid fa-arrow-right"></i></span></a>
+      <a href="#suporte" class="card reveal"><span class="access r"><i class="fa-solid fa-lock"></i> Restrito ao gestor</span><div class="ico ic-b"><i class="fa-solid fa-headset"></i></div><h3>Canais de Suporte</h3><p>Conta, antecipação, EDI &amp; TEF, e-commerce e suporte técnico.</p><span class="go">Acessar <i class="fa-solid fa-arrow-right"></i></span></a>
+      <a href="#condicoes" class="card reveal"><span class="access r"><i class="fa-solid fa-lock"></i> Restrito ao gestor</span><div class="ico ic-y"><i class="fa-solid fa-percent"></i></div><h3>Condições &amp; SLA</h3><p>Taxas por bandeira, simuladores, equipamentos e prazos de entrega.</p><span class="go">Acessar <i class="fa-solid fa-arrow-right"></i></span></a>
+      <a href="#documentos" class="card reveal"><span class="access r"><i class="fa-solid fa-lock"></i> Restrito ao gestor</span><div class="ico ic-g"><i class="fa-solid fa-folder-open"></i></div><h3>Documentos Oficiais</h3><p>Memorandos, tabelas completas, Termo de Adesão e formulários.</p><span class="go">Acessar <i class="fa-solid fa-arrow-right"></i></span></a>
+      <a href="#faq" class="card reveal"><span class="access s"><i class="fa-solid fa-share-nodes"></i> Pode ser repassado</span><div class="ico ic-b"><i class="fa-solid fa-graduation-cap"></i></div><h3>Central de Conhecimento</h3><p>Tutoriais: conta, link de pagamento, Pix, antecipação e notas fiscais.</p><span class="go">Acessar <i class="fa-solid fa-arrow-right"></i></span></a>
+      <a href="#cliente" class="card reveal"><span class="access s"><i class="fa-solid fa-share-nodes"></i> Pode ser repassado</span><div class="ico ic-g"><i class="fa-solid fa-user-shield"></i></div><h3>Cliente PF</h3><p>Segurança, como pagar com tranquilidade e onde denunciar golpes.</p><span class="go">Acessar <i class="fa-solid fa-arrow-right"></i></span></a>
+      <a class="card reveal" data-link="painel" target="_blank" rel="noopener"><span class="access s"><i class="fa-solid fa-globe"></i> Link oficial</span><div class="ico ic-y"><i class="fa-solid fa-store"></i></div><h3>Painel do Vendedor</h3><p>Acesso à conta Mercado Pago da loja: vendas, extratos e relatórios.</p><span class="go">Abrir site <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+      <a class="card reveal" data-link="form" target="_blank" rel="noopener"><span class="access r"><i class="fa-solid fa-lock"></i> Restrito ao gestor</span><div class="ico ic-n"><i class="fa-solid fa-file-signature"></i></div><h3>Formulário de Adesão</h3><p>Cadastre a loja e aguarde o contato do time Mercado Pago.</p><span class="go">Preencher <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
+    </div>
+
+    <div class="flow reveal">
+      <div><i class="fa-solid fa-store"></i><b>1. Lojista</b><small>Leva a dúvida ou a solicitação ao gestor da sua Rede.</small></div>
+      <div><i class="fa-solid fa-user-tie"></i><b>2. Gestor da Rede</b><small>Consulta este portal e aciona o canal correto.</small></div>
+      <div><i class="fa-solid fa-headset"></i><b>3. Mercado Pago</b><small>Executivo dedicado ou canal de suporte especializado.</small></div>
+      <div><i class="fa-solid fa-circle-check"></i><b>4. Retorno</b><small>Solução registrada, com FEBRAMAT em cópia quando necessário.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     2. CANAIS ESPECIAIS AO GESTOR DA REDE FEDERADA
+     ========================================================= -->
+<section class="sec alt" id="gestor">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-user-tie"></i> Gestor da Rede federada</span>
+        <h2>Canais Especiais &amp; Fluxo de Adesão</h2>
+        <p>Atendimento executivo dedicado à FEBRAMAT e o passo a passo para credenciar uma nova loja associada na condição especial.</p>
+      </div>
+      <span class="access r"><i class="fa-solid fa-lock"></i> Restrito ao gestor</span>
+    </div>
+    <div class="exec">
+      <div class="exec-card reveal">
+        <div class="avatar" id="execInitials">LB</div>
+        <h3 data-cfg="execNome">Leonardo Buttes</h3>
+        <div class="role" data-cfg="execCargo">Gerente de Relacionamento · Aquisição Big Sellers</div>
+        <div class="contact-list">
+          <a data-link="execWhats" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span data-cfg="execFone">(51) 98931-6333</span> · WhatsApp</a>
+          <a data-link="execTel"><i class="fa-solid fa-phone"></i> Ligar: <span data-cfg="execFone">(51) 98931-6333</span></a>
+          <a data-link="execMail"><i class="fa-solid fa-envelope"></i> <span data-cfg="execEmail">leonardo.buttes@mercadopago.com.br</span></a>
+        </div>
+        <p style="color:#94A3B8;font-size:13px;margin-top:18px;position:relative"><i class="fa-solid fa-circle-info"></i> Responsável pelo relacionamento, pelo aceite comercial e pelo envio dos equipamentos das lojas da parceria.</p>
+      </div>
+      <div class="reveal">
+        <h3 style="font-size:20px;font-weight:900;margin-bottom:14px"><i class="fa-solid fa-list-ol" style="color:var(--blue)"></i> Como credenciar uma nova loja</h3>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div><b>Preencha o formulário de adesão</b><small>Cadastre a loja no formulário oficial e aguarde o contato do Mercado Pago. <a data-link="form" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">Abrir formulário →</a></small></div></div>
+          <div class="step"><div class="n">2</div><div style="flex:1"><b>Abra conta no Mercado Pago</b><span class="step-sub">Conta Nova para a Parceria FEBRAMAT – MERCADO PAGO – SUA LOJA DA REDE</span>
+            <ol class="mini">
+              <li>Baixe o app <b>Mercado Pago</b> e toque em <b>Criar uma conta</b> (ou <b>Abrir conta grátis</b>).</li>
+              <li>Escolha a <b>conta para o seu negócio</b> e informe o <b>CNPJ</b> da loja (Conta Negócio Mercado Pago).</li>
+              <li>Preencha os dados básicos (nome, e-mail e telefone) e confirme os códigos recebidos.</li>
+              <li>Valide a identidade do responsável com <b>documento (frente e verso) e selfie</b>.</li>
+              <li>Responda às informações regulatórias, aceite os termos e aguarde a <b>análise de segurança</b> e a confirmação por e-mail ou notificação no app.</li>
+            </ol>
+            <div class="need"><b><i class="fa-solid fa-clipboard-list"></i> Tenha em mãos:</b> dados da empresa e CNPJ ativo · documento de identidade (RG ou CNH) do responsável · celular com câmera · e-mail e telefone ativos.</div>
+            <div class="sbtns"><a class="sb" data-link="play" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Google Play</a><a class="sb" data-link="apple" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a></div>
+          </div></div>
+          <div class="step"><div class="n">3</div><div style="flex:1"><b>Assine o Termo de Adesão</b><small>O termo é aceito exclusivamente por assinatura eletrônica e vincula a loja, com seu próprio CNPJ, ao contrato master FEBRAMAT. Gere o termo em PDF, assine eletronicamente (ex.: assinatura gov.br) e, quando for solicitado, envie ao Leonardo Buttes pelo WhatsApp.</small>
+            <details class="tfill"><summary><i class="fa-solid fa-pen-to-square"></i> Preencher os dados da loja no termo (opcional)</summary>
+              <div class="tgrid">
+                <label>Razão social<input id="tRazao" type="text" placeholder="Nome empresarial da loja"></label>
+                <label>CNPJ<input id="tCnpj" type="text" inputmode="numeric" placeholder="00.000.000/0000-00"></label>
+                <label class="full">Endereço da sede<input id="tSede" type="text" placeholder="Rua, nº, bairro, cidade/UF"></label>
+                <label>Representante legal<input id="tRep" type="text" placeholder="Nome completo"></label>
+                <label>CPF do representante<input id="tCpf" type="text" inputmode="numeric" placeholder="000.000.000-00"></label>
+                <label class="full">Rede associativa<input id="tRede" type="text" placeholder="Nome da Rede filiada à FEBRAMAT"></label>
+              </div>
+            </details>
+            <div class="sbtns"><button class="sb dark" id="btnTermo" type="button"><i class="fa-solid fa-file-pdf"></i> Termo de Adesão (PDF / Salvar / Imprimir)</button><a class="sb wa" id="btnTermoWa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Enviar ao Leonardo Buttes</a></div>
+          </div></div>
+        </div>
+        <div class="cc">
+          <b><i class="fa-solid fa-envelope-open-text"></i> Cópia (CC) obrigatória:</b> para garantir o devido acompanhamento, as mensagens fora do fluxo comum de atendimento e direcionadas à gestão executiva de relacionamento (Leonardo Buttes) devem conter em cópia os seguintes contatos:<br>
+          <span data-cc class="ccl"></span>
+          <div style="margin-top:8px;font-size:12.5px">Assunto sugerido: <b>[FEBRAMAT × Mercado Pago] Credenciamento – Rede ___ – Loja ___ – CNPJ ___</b></div>
+          <a data-link="mailAdesao" class="btn btn-g" style="margin-top:12px;padding:10px 16px;font-size:14px"><i class="fa-solid fa-paper-plane"></i> Montar e-mail ao Leonardo (com as cópias)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     3. CANAIS DE SUPORTE (Conta · Antecipação · EDI & TEF · E-commerce & Técnico)
+     ========================================================= -->
+<section class="sec" id="suporte">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-headset"></i> Suporte especializado</span>
+        <h2>Canais de Atendimento por Assunto</h2>
+        <p>Centraliza as solicitações técnicas, financeiras e operacionais. Escolha o card pelo tipo de demanda; em caso de dúvida ou escalonamento, acione o executivo da parceria.</p>
+      </div>
+      <span class="access r"><i class="fa-solid fa-lock"></i> Restrito ao gestor</span>
+    </div>
+    <div class="grid g3 ch">
+      <div class="card reveal"><span class="tag-new">PRINCIPAL</span>
+        <div class="ico ic-b"><i class="fa-solid fa-id-card"></i></div>
+        <h3>Assuntos de Conta</h3>
+        <p>Dúvidas e solicitações sobre a conta Mercado Pago da loja.</p>
+        <ul><li>Cadastro, dados e acesso à conta</li><li>Extratos, relatórios e conciliação</li><li>Saques, Pix e transferências</li></ul>
+        <div class="lines">
+          <a data-link="tel0800"><i class="fa-solid fa-phone"></i> 0800 637 7246</a>
+          <a data-link="ajuda" target="_blank" rel="noopener"><i class="fa-solid fa-circle-question"></i> Central de Ajuda</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ico ic-g"><i class="fa-brands fa-whatsapp"></i></div>
+        <h3>WhatsApp &amp; Canais Web</h3>
+        <p>Atendimento rápido por mensagem e acompanhamento de solicitações.</p>
+        <ul><li>Status de pedidos e chamados</li><li>Dúvidas rápidas de uso</li><li>Canais oficiais de contato</li></ul>
+        <div class="lines">
+          <a data-link="whatsSup" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> (11) 99246-7725</a>
+          <a data-link="canais" target="_blank" rel="noopener"><i class="fa-solid fa-address-book"></i> Canais de contato oficiais</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ico ic-y"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+        <h3>Antecipação de Recebíveis</h3>
+        <p>Na condição FEBRAMAT as taxas já são <b>D+0</b>: o dinheiro das vendas cai na hora, sem contratar antecipação à parte.</p>
+        <ul><li>Mudança de prazo de liberação altera a tabela: alinhe antes com o executivo</li><li>Dúvidas sobre agenda e retenção de recebíveis</li></ul>
+        <div class="lines">
+          <a data-link="execWhats" target="_blank" rel="noopener"><i class="fa-solid fa-user-tie"></i> Executivo da parceria</a>
+          <a data-link="tel0800"><i class="fa-solid fa-phone"></i> 0800 637 7246</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ico ic-n"><i class="fa-solid fa-network-wired"></i></div>
+        <h3>Suporte EDI &amp; TEF</h3>
+        <p>Integração do PinPad Gertec com o sistema de gestão (ERP/PDV), arquivos de conciliação e extrato eletrônico.</p>
+        <ul><li>Homologação TEF e integração com a automação da loja</li><li>Arquivos de conciliação e relatórios</li><li>Documentação técnica e APIs</li></ul>
+        <div class="lines">
+          <a data-link="devs" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> Portal Mercado Pago Developers</a>
+          <a data-link="execMail"><i class="fa-solid fa-envelope"></i> Abrir demanda com o executivo</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ico ic-b"><i class="fa-solid fa-cart-shopping"></i></div>
+        <h3>E-commerce &amp; Suporte Técnico</h3>
+        <p>Vendas on-line, link de pagamento e manutenção ou troca de equipamentos Point.</p>
+        <ul><li>Checkout para loja virtual e link de pagamento</li><li>Defeito, troca ou reposição de Point Smart 2 / PinPad</li><li>Configuração e primeiro uso da máquina</li></ul>
+        <div class="lines">
+          <a data-link="whatsSup" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Suporte técnico via WhatsApp</a>
+          <a data-link="devs" target="_blank" rel="noopener"><i class="fa-solid fa-plug"></i> Integrações de e-commerce</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ico ic-r"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Segurança &amp; Ouvidoria</h3>
+        <p>Golpes, uso indevido da conta, roubo de equipamento e reclamações não resolvidas.</p>
+        <ul><li>Reportar problema ou suspeita de fraude</li><li>Ouvidoria após o atendimento de 1º nível</li></ul>
+        <div class="lines">
+          <a data-link="reportar" target="_blank" rel="noopener"><i class="fa-solid fa-triangle-exclamation"></i> Reportar um problema</a>
+          <a data-link="ouvidoria" target="_blank" rel="noopener"><i class="fa-solid fa-scale-balanced"></i> Ouvidoria Mercado Pago</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     4. CONDIÇÕES FINANCEIRAS & PRAZOS OPERACIONAIS (SLA)
+     ========================================================= -->
+<section class="sec dark" id="condicoes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-percent"></i> Condições financeiras</span>
+        <h2>Taxas Finais, Equipamentos &amp; SLA</h2>
+        <p>Taxas finais negociadas para recebimento na hora (D+0). Selecione a modalidade para ver a tabela completa por bandeira.</p>
+      </div>
+      <span class="access r"><i class="fa-solid fa-lock"></i> Confidencial · não repassar ao lojista</span>
+    </div>
+
+    <div class="tabs reveal" role="tablist">
+      <button class="on" data-tab="point"><i class="fa-solid fa-cash-register"></i> Mundo físico · Point / TEF</button>
+      <button data-tab="link"><i class="fa-solid fa-link"></i> Link de Pagamento/E-commerce</button>
+    </div>
+    <div class="rate-wrap reveal">
+      <table class="rates" id="rateTable"></table>
+      <div class="rate-note">
+        <span class="chip y"><i class="fa-brands fa-pix"></i> Pix na máquina: 0,10%</span>
+        <span class="chip"><i class="fa-solid fa-bolt"></i> Recebimento D+0 (na hora)</span>
+        <span class="chip"><i class="fa-solid fa-building-columns"></i> Conta PJ sem mensalidade</span>
+        <span class="chip"><i class="fa-solid fa-money-bill-transfer"></i> 8 saques Pix grátis/mês</span>
+      </div>
+    </div>
+
+    <div class="tools">
+      <div class="tool reveal">
+        <h3><i class="fa-solid fa-calculator" style="color:var(--yellow)"></i> Simulador de venda</h3>
+        <p>Quanto a loja recebe em uma venda, já descontada a taxa da condição FEBRAMAT.</p>
+        <div class="f f2">
+          <div><label for="sv">Valor da venda (R$)</label><input id="sv" type="text" inputmode="decimal" value="1.000,00"></div>
+          <div><label for="sm">Modalidade</label><select id="sm"><option value="point">Point / TEF</option><option value="link">Link de Pagamento/E-commerce</option><option value="pix">Pix na máquina</option></select></div>
+          <div><label for="sb">Bandeira</label><select id="sb"></select></div>
+          <div><label for="sp">Forma / parcelas</label><select id="sp"></select></div>
+        </div>
+        <div class="out">
+          <div class="row"><span>Taxa aplicada</span><b id="sTx">–</b></div>
+          <div class="row"><span>Custo da transação</span><b id="sCusto">–</b></div>
+          <div><small>Valor líquido para a loja</small><div class="big" id="sLiq">–</div></div>
+          <small id="sObs"></small>
+        </div>
+      </div>
+
+      <div class="tool reveal">
+        <h3><i class="fa-solid fa-piggy-bank" style="color:#34D399"></i> Calculadora de economia</h3>
+        <p>Compare a taxa média atual da loja com a condição FEBRAMAT (base Master/Visa no Point).</p>
+        <div class="f f2">
+          <div><label for="ef">Faturamento mensal em cartão/Pix (R$)</label><input id="ef" type="text" inputmode="decimal" value="150.000,00"></div>
+          <div><label for="ea">Taxa média atual (%)</label><input id="ea" type="text" inputmode="decimal" value="3,90"></div>
+        </div>
+        <label style="font-size:12.5px;font-weight:700;color:#CBD5E1;display:block;margin:14px 0 6px">Mix de vendas (%)</label>
+        <div class="f mix">
+          <div><label for="m1">Débito</label><input id="m1" type="number" min="0" max="100" value="30"></div>
+          <div><label for="m2">Crédito 1x</label><input id="m2" type="number" min="0" max="100" value="30"></div>
+          <div><label for="m3">Parcelado</label><input id="m3" type="number" min="0" max="100" value="25"></div>
+          <div><label for="m4">Pix</label><input id="m4" type="number" min="0" max="100" value="15"></div>
+        </div>
+        <div class="f" style="margin-top:12px"><div><label for="ep">Parcelamento médio</label><select id="ep"></select></div></div>
+        <div class="warn" id="eWarn"></div>
+        <div class="out">
+          <div class="row"><span>Custo atual estimado / mês</span><b id="eAtual">–</b></div>
+          <div class="row"><span>Custo FEBRAMAT × MP / mês <small>(taxa média <span id="eMed">–</span>)</small></span><b id="eNovo">–</b></div>
+          <div><small>Economia estimada por ano</small><div class="big" id="eAno">–</div></div>
+          <small>Simulação ilustrativa, sem valor de proposta. Confirme a condição final com o executivo.</small>
+        </div>
+      </div>
+
+      <div class="tool wide reveal" id="repasse">
+        <h3><i class="fa-solid fa-hand-holding-dollar" style="color:var(--yellow)"></i> Simulador de repasse de juros ao cliente · Visa &amp; Master</h3>
+        <p>Para uso dos lojistas parceiros: informe quanto a loja quer receber e veja o valor a cobrar do cliente em cada forma de pagamento, já com a taxa da condição FEBRAMAT embutida (fator = 1 ÷ (1 − taxa)).</p>
+        <div class="f rep-top">
+          <div><label for="rv">Valor que a loja quer receber (R$)</label><input id="rv" type="text" inputmode="decimal" value="1.000,00"></div>
+          <div><label for="rm">Modalidade</label><select id="rm"><option value="point">Point / TEF</option><option value="link">Link de Pagamento/E-commerce</option></select></div>
+          <div><button class="btn btn-y" id="rPrint" type="button" style="padding:12px 16px;font-size:14px"><i class="fa-solid fa-print"></i> Imprimir tabela</button></div>
+        </div>
+        <div class="rep-wrap"><table class="rep"><thead><tr><th>Forma de pagamento</th><th>Taxa final</th><th>Fator</th><th>Cobrar do cliente</th><th>Valor da parcela</th><th>Acréscimo ao cliente</th><th>Sem repasse, a loja recebe</th></tr></thead><tbody id="rBody"></tbody></table></div>
+        <div class="rep-note">Taxas finais Visa e Master com recebimento D+0 da condição FEBRAMAT × Mercado Pago. A diferenciação de preço por forma de pagamento é permitida pela Lei 13.455/2017; informe o cliente de forma clara antes da venda.</div>
+      </div>
+    </div>
+
+    <div class="equip">
+      <div class="eq reveal">
+        <span class="badge">COMODATO · SEM CUSTO DE ADESÃO</span>
+        <h3>Point Smart 2</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Máquina smart com chip e Wi-Fi</li>
+          <li><i class="fa-solid fa-check"></i> Débito, crédito, aproximação e Pix</li>
+          <li><i class="fa-solid fa-check"></i> Comprovante impresso</li>
+          <li><i class="fa-solid fa-check"></i> Dinheiro na conta na hora</li>
+        </ul>
+      </div>
+      <div class="eq reveal">
+        <span class="badge">COMODATO · SEM CUSTO DE ADESÃO</span>
+        <h3>PinPad Gertec (TEF)</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Integrado ao sistema de caixa (ERP/PDV)</li>
+          <li><i class="fa-solid fa-check"></i> Ideal para lojas com vários checkouts</li>
+          <li><i class="fa-solid fa-check"></i> Conciliação automática no sistema</li>
+          <li><i class="fa-solid fa-check"></i> Mesma tabela de taxas do Point</li>
+        </ul>
+      </div>
+      <div class="eq reveal">
+        <span class="badge" style="background:#E0F2FE;color:#0369A1">SLA · ENVIO DOS EQUIPAMENTOS</span>
+        <h3>Prazos de entrega</h3>
+        <div class="sla">
+          <div><b>3</b><span>Centro-Oeste</span></div>
+          <div><b>4</b><span>Sudeste</span></div>
+          <div><b>5</b><span>Sul</span></div>
+          <div><b>5</b><span>Norte e Nordeste</span></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:10px">Todos os prazos em dias úteis, contados após a aprovação do credenciamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     5. REPOSITÓRIO OFICIAL DE DOCUMENTOS
+     ========================================================= -->
+<section class="sec alt" id="documentos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-folder-open"></i> Repositório oficial</span>
+        <h2>Memorandos, Tabelas &amp; Formulários</h2>
+        <p>Os documentos originais da parceria ficam na pasta compartilhada da FEBRAMAT no Google Drive.</p>
+      </div>
+      <span class="access r"><i class="fa-solid fa-lock"></i> Restrito ao gestor</span>
+    </div>
+    <div class="docs">
+      <div class="drive reveal">
+        <span class="pill" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff"><i class="fa-brands fa-google-drive"></i> Google Drive</span>
+        <h3>Pasta Oficial da Parceria</h3>
+        <p>Acesso direto ao memorando oficial e aos anexos completos.</p>
+        <ul>
+          <li><i class="fa-solid fa-file-lines"></i> Memorando oficial FEBRAMAT × Mercado Pago</li>
+          <li><i class="fa-solid fa-table"></i> Tabelas completas de taxas por bandeira</li>
+          <li><i class="fa-solid fa-file-signature"></i> Termo de Adesão e formulários de credenciamento</li>
+          <li><i class="fa-solid fa-file-pdf"></i> Apresentação comercial (precificação)</li>
+        </ul>
+        <a class="btn btn-y" data-link="drive" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar Pasta Oficial no Google Drive</a>
+      </div>
+      <div class="reveal">
+        <details class="term" open>
+          <summary><i class="fa-solid fa-file-contract" style="color:var(--blue)"></i> Termo de Adesão · pontos-chave</summary>
+          <div class="in">
+            <p><b>Objeto:</b> a loja (ADERENTE), integrante de Rede filiada à FEBRAMAT, adere ao Contrato de Prestação de Serviços de Processamento de Pagamentos firmado entre FEBRAMAT e Mercado Pago (Contrato Master).</p>
+            <p><b>Vínculo:</b> direto entre a loja e o Mercado Pago, com o CNPJ da própria loja respondendo pelas obrigações.</p>
+            <p><b>Recebíveis:</b> a loja autoriza retenção, bloqueio de agenda ou reserva financeira em caso de inadimplência, chargeback ou fraude acima dos parâmetros, uso irregular ou desligamento da Rede.</p>
+            <p><b>Vigência:</b> enquanto a loja for associada apta. O desligamento da Rede encerra automaticamente as condições especiais.</p>
+            <p><b>Aceite:</b> exclusivamente por assinatura eletrônica. Foro da Comarca de São Paulo/SP.</p>
+          </div>
+        </details>
+        <details class="term">
+          <summary><i class="fa-solid fa-clipboard-check" style="color:var(--green)"></i> Checklist de documentos da loja</summary>
+          <div class="in">
+            <p>✔ CNPJ (todos, se for grupo comercial)<br>✔ Razão social e endereço da sede<br>✔ Nome e CPF do representante legal<br>✔ Conta Mercado Pago PJ ativa<br>✔ Rede associada à qual pertence<br>✔ Quantidade e modelo dos equipamentos</p>
+          </div>
+        </details>
+        <details class="term">
+          <summary><i class="fa-solid fa-building" style="color:var(--navy2)"></i> Dados do Mercado Pago</summary>
+          <div class="in">
+            <p>MERCADO PAGO INSTITUIÇÃO DE PAGAMENTO LTDA.<br>CNPJ 10.573.521/0001-91<br>Av. das Nações Unidas, 3.003, Parte E · Osasco/SP · CEP 06233-903</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     6. CENTRAL DE CONHECIMENTO (FAQ)
+     ========================================================= -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-graduation-cap"></i> Central de Conhecimento</span>
+        <h2>Tutoriais &amp; Perguntas Frequentes</h2>
+        <p>Orientações práticas sobre os produtos financeiros do Mercado Pago. Conteúdo liberado para repassar às lojas.</p>
+      </div>
+      <div class="faq-search"><i class="fa-solid fa-magnifying-glass"></i><input id="faqQ" type="search" placeholder="Buscar: Pix, link, nota fiscal..."></div>
+    </div>
+    <div class="faq-filter" id="faqFilter">
+      <button class="on" data-f="all">Todos</button>
+      <button data-f="conta">Conta</button>
+      <button data-f="vendas">Vendas</button>
+      <button data-f="financeiro">Financeiro</button>
+      <button data-f="fiscal">Fiscal</button>
+      <button data-f="seguranca">Segurança</button>
+    </div>
+    <div class="acc" id="acc">
+
+      <div class="acc-item" data-cat="conta">
+        <button class="acc-btn"><span class="ico ic-y"><i class="fa-solid fa-user-plus"></i></span><span><span class="tg">Conta · primeiro passo</span>Como abrir a conta no Mercado Pago</span><i class="fa-solid fa-chevron-down chev"></i></button>
+        <div class="acc-body"><div class="acc-in">
+          <h4>Passo a passo pelo app</h4>
+          <ol>
+            <li><b>Baixe e abra o app:</b> instale o aplicativo do Mercado Pago e toque em <b>Criar uma conta</b> (ou <b>Abrir conta grátis</b>).</li>
+            <li><b>Escolha o tipo de conta:</b> para a loja, selecione <b>conta para o seu negócio</b> (PJ), informando o CNPJ.</li>
+            <li><b>Valide contato e dados:</b> informe e-mail, telefone e dados básicos, confirmando os códigos enviados.</li>
+            <li><b>Faça a validação de identidade:</b> envie fotos da frente e do verso do documento e tire a selfie pedida na tela.</li>
+            <li><b>Responda às informações regulatórias:</b> preencha dados como faturamento e atividade, aceite os termos e aguarde a análise de segurança.</li>
+          </ol>
+          <div class="tip"><i class="fa-solid fa-lightbulb"></i><span>A conta PJ não tem mensalidade, permite cartão de débito logo após a abertura e Pix e transferências sem limite. Depois de aberta, envie o CNPJ ao executivo para vincular a condição FEBRAMAT.</span></div>
+          <div class="links"><a data-link="play" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Google Play</a><a data-link="apple" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item" data-cat="vendas">
+        <button class="acc-btn"><span class="ico ic-b"><i class="fa-solid fa-link"></i></span><span><span class="tg">Vendas a distância</span>Link de Pagamento com recebimento na hora</span><i class="fa-solid fa-chevron-down chev"></i></button>
+        <div class="acc-body"><div class="acc-in">
+          <p>Cobre clientes por WhatsApp, redes sociais ou e-mail, sem precisar de maquininha. Ideal para orçamentos, entregas e vendas por telefone.</p>
+          <h4>Passo a passo pelo app</h4>
+          <ol>
+            <li><b>Acesse a função:</b> no app do Mercado Pago, toque em <b>Cobrar</b> na tela inicial (ou vá em <b>Mais › Seu negócio › Link de pagamento</b>).</li>
+            <li><b>Defina valor e nome:</b> digite o valor e dê um título claro para identificar o produto ou o orçamento.</li>
+            <li><b>Personalize (opcional):</b> adicione foto, escolha os meios aceitos (Pix, cartão de crédito, boleto), defina o parcelamento (com ou sem acréscimo para o cliente) e uma data de vencimento.</li>
+            <li><b>Gere e envie:</b> revise o valor líquido após as taxas, toque em <b>Criar link de pagamento</b> e compartilhe a URL.</li>
+          </ol>
+          <div class="tip"><i class="fa-solid fa-lightbulb"></i><span>Na condição FEBRAMAT, o link de pagamento também é D+0. Use o simulador na seção Condições para conferir o valor líquido antes de enviar a cobrança.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item" data-cat="financeiro">
+        <button class="acc-btn"><span class="ico ic-g"><i class="fa-solid fa-hand-holding-dollar"></i></span><span><span class="tg">Fluxo de caixa</span>Antecipação de recebíveis e prazo de liberação</span><i class="fa-solid fa-chevron-down chev"></i></button>
+        <div class="acc-body"><div class="acc-in">
+          <p>O <b>prazo de liberação</b> é o tempo que o dinheiro de cada venda leva para ficar disponível na conta. Quanto mais rápido, maior costuma ser a taxa.</p>
+          <ul>
+            <li><b>Condição FEBRAMAT:</b> as tabelas negociadas já são D+0, ou seja, o dinheiro fica disponível na hora, inclusive nas vendas parceladas.</li>
+            <li><b>Onde ver:</b> no app, em <b>Atividade</b> e nos relatórios, é possível acompanhar o que já foi liberado e a agenda de recebimentos.</li>
+            <li><b>Antes de mudar o prazo:</b> qualquer alteração no prazo de liberação muda a tabela de taxas. Fale primeiro com o executivo da parceria.</li>
+          </ul>
+          <div class="tip w"><i class="fa-solid fa-triangle-exclamation"></i><span>Pelo Termo de Adesão, recebíveis podem ser retidos em caso de chargeback ou fraude acima dos parâmetros. Oriente as lojas a guardarem comprovantes e dados de entrega das vendas.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item" data-cat="vendas financeiro">
+        <button class="acc-btn"><span class="ico ic-y"><i class="fa-brands fa-pix"></i></span><span><span class="tg">Pix</span>Pix na maquininha e QR Code</span><i class="fa-solid fa-chevron-down chev"></i></button>
+        <div class="acc-body"><div class="acc-in">
+          <p>O Pix na Point Smart 2 gera o QR Code na tela da máquina; o cliente paga pelo app do banco e a confirmação aparece na hora.</p>
+          <ol>
+            <li>Na máquina, digite o valor e escolha <b>Pix</b> como forma de pagamento.</li>
+            <li>O cliente escaneia o QR Code com o app do banco dele.</li>
+            <li>A confirmação aparece na máquina e o valor entra na conta na hora.</li>
+          </ol>
+          <div class="tip"><i class="fa-solid fa-lightbulb"></i><span>Taxa negociada de <b>0,10%</b> no Pix na máquina, bem abaixo do débito. Incentivar o Pix no caixa reduz o custo médio da loja. A conta PJ oferece 8 saques Pix gratuitos por mês.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item" data-cat="fiscal">
+        <button class="acc-btn"><span class="ico ic-n"><i class="fa-solid fa-file-invoice"></i></span><span><span class="tg">Fiscal</span>Emissão de notas fiscais (NFC-e / NF-e)</span><i class="fa-solid fa-chevron-down chev"></i></button>
+        <div class="acc-body"><div class="acc-in">
+          <p>A nota fiscal continua sendo emitida pelo sistema de gestão da loja (ERP/PDV). O caminho mais seguro é integrar o meio de pagamento a esse sistema.</p>
+          <ul>
+            <li><b>PinPad Gertec (TEF):</b> a venda nasce no sistema de caixa, que emite a NFC-e/NF-e e registra o pagamento junto, com conciliação automática.</li>
+            <li><b>Point Smart 2:</b> verifique com o fornecedor do ERP se há integração com o Mercado Pago; sem integração, a nota é emitida no sistema e o pagamento é conciliado pelo relatório.</li>
+            <li><b>Link de pagamento:</b> emita a nota no sistema da loja ao confirmar o pagamento e envie ao cliente junto com o comprovante.</li>
+          </ul>
+          <div class="tip"><i class="fa-solid fa-lightbulb"></i><span>Para integrar o TEF ao sistema da loja, acione o executivo e o fornecedor do ERP juntos; a documentação técnica fica no portal Mercado Pago Developers.</span></div>
+          <div class="links"><a data-link="devs" target="_blank" rel="noopener" class="s"><i class="fa-solid fa-code"></i> Mercado Pago Developers</a></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item" data-cat="vendas">
+        <button class="acc-btn"><span class="ico ic-b"><i class="fa-solid fa-mobile-screen-button"></i></span><span><span class="tg">Mobilidade</span>Cobrar por aproximação no celular</span><i class="fa-solid fa-chevron-down chev"></i></button>
+        <div class="acc-body"><div class="acc-in">
+          <p>Vendedores externos e entregas podem cobrar cartões por aproximação direto no celular, sem hardware adicional, quando o aparelho for compatível.</p>
+          <ol>
+            <li>No app do Mercado Pago, toque em <b>Cobrar</b> e procure a opção de cobrança por aproximação no celular.</li>
+            <li>Digite o valor e peça para o cliente aproximar o cartão ou o celular dele.</li>
+            <li>O comprovante pode ser enviado por WhatsApp ou e-mail.</li>
+          </ol>
+          <div class="tip w"><i class="fa-solid fa-circle-info"></i><span>Disponibilidade e taxas desta modalidade podem ser diferentes da tabela FEBRAMAT. Confirme com o executivo antes de orientar a loja.</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item" data-cat="conta financeiro">
+        <button class="acc-btn"><span class="ico ic-g"><i class="fa-solid fa-chart-line"></i></span><span><span class="tg">Gestão</span>Gestão pelo app e relatórios de conciliação</span><i class="fa-solid fa-chevron-down chev"></i></button>
+        <div class="acc-body"><div class="acc-in">
+          <ul>
+            <li><b>Vendas em um único lugar:</b> recebimentos da máquina, do TEF e do link no mesmo extrato.</li>
+            <li><b>Relatórios:</b> gere relatórios de vendas e liberações para conciliar o caixa.</li>
+            <li><b>Gestão de caixa:</b> dê acesso a colaboradores com permissões controladas, sem compartilhar a senha principal.</li>
+          </ul>
+          <div class="links"><a data-link="play" target="_blank" rel="noopener"><i class="fa-brands fa-google-play"></i> Google Play</a><a data-link="apple" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a><a data-link="painel" target="_blank" rel="noopener" class="s"><i class="fa-solid fa-desktop"></i> Acessar pelo computador</a></div>
+        </div></div>
+      </div>
+
+      <div class="acc-item" data-cat="seguranca conta">
+        <button class="acc-btn"><span class="ico ic-r"><i class="fa-solid fa-lock"></i></span><span><span class="tg">Segurança</span>Como proteger a conta da loja</span><i class="fa-solid fa-chevron-down chev"></i></button>
+        <div class="acc-body"><div class="acc-in">
+          <ul>
+            <li><b>Chave de acesso:</b> entre na conta com biometria, sem depender só da senha.</li>
+            <li><b>Métodos de verificação e alertas em tempo real:</b> ative-os para proteger todas as transações e ser avisado de qualquer movimentação.</li>
+            <li><b>Modo Blindado:</b> esconde saldos e reduz o limite de Pix quando o celular estiver em uso fora da loja.</li>
+            <li><b>Pessoas de confiança:</b> cadastre quem pode ajudar a proteger a conta em uma emergência.</li>
+          </ul>
+          <div class="links"><a data-link="segConfig" target="_blank" rel="noopener"><i class="fa-solid fa-gear"></i> Configurações de segurança</a><a data-link="alertas" target="_blank" rel="noopener" class="s"><i class="fa-solid fa-bell"></i> Configurar alertas</a></div>
+        </div></div>
+      </div>
+
+    </div>
+    <div class="empty" id="faqEmpty"><i class="fa-regular fa-face-meh"></i> Nenhum tutorial encontrado para essa busca.</div>
+  </div>
+</section>
+
+<!-- =========================================================
+     7. PORTAL DO CLIENTE PF (conteúdo compartilhável)
+     ========================================================= -->
+<section class="sec alt" id="cliente">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-user-shield"></i> Para o cliente das lojas</span>
+        <h2>Compre com Segurança nas Lojas da Rede</h2>
+        <p>Orientações para o consumidor (pessoa física) que paga com cartão, Pix ou link de pagamento nas lojas associadas.</p>
+      </div>
+      <span class="access s"><i class="fa-solid fa-share-nodes"></i> Pode ser repassado</span>
+    </div>
+
+    <div class="pf-hero">
+      <div class="never reveal">
+        <h3><i class="fa-solid fa-ban"></i> O Mercado Pago nunca pede</h3>
+        <ul>
+          <li><i class="fa-solid fa-xmark"></i> Senhas, códigos, número de cartão ou dados pessoais</li>
+          <li><i class="fa-solid fa-xmark"></i> Que você baixe aplicativos ou arquivos de terceiros</li>
+          <li><i class="fa-solid fa-xmark"></i> Selfie ou biometria por chamada de vídeo</li>
+          <li><i class="fa-solid fa-xmark"></i> Que você faça transações durante uma ligação</li>
+          <li><i class="fa-solid fa-xmark"></i> Nunca liga diretamente ao cliente pedindo confirmação de dados da empresa, pessoais ou cadastrais por telefone. Em caso de dúvida ou suspeita, informe os canais oficiais e consulte a legitimidade do atendimento.</li>
+        </ul>
+        <p style="font-size:13.5px;color:#64748B;margin-top:14px"><i class="fa-solid fa-envelope"></i> E-mails legítimos vêm do domínio <b>@mercadopago.com</b>.</p>
+      </div>
+      <div class="prot reveal">
+        <h3><i class="fa-solid fa-circle-check"></i> Na hora de pagar</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Confira o valor na tela da máquina antes de aproximar ou inserir o cartão</li>
+          <li><i class="fa-solid fa-check"></i> No Pix, confirme o nome da loja que aparece no app do seu banco</li>
+          <li><i class="fa-solid fa-check"></i> Link de pagamento: confira se foi enviado pelo contato oficial da loja e se o endereço começa com <b>mercadopago.com.br</b></li>
+          <li><i class="fa-solid fa-check"></i> Peça sempre o comprovante e a nota fiscal da compra</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g4">
+      <div class="card reveal"><div class="ico ic-b"><i class="fa-solid fa-credit-card"></i></div><h3>Formas de pagamento</h3><p>Débito, crédito à vista ou parcelado, aproximação (cartão, celular ou relógio) e Pix por QR Code.</p></div>
+      <div class="card reveal"><div class="ico ic-y"><i class="fa-solid fa-link"></i></div><h3>Pagar por link</h3><p>Abra o link, confira o produto e o valor e escolha Pix, cartão ou boleto. O comprovante chega no seu e-mail.</p></div>
+      <div class="card reveal"><div class="ico ic-g"><i class="fa-solid fa-wallet"></i></div><h3>Conta pessoal grátis</h3><p>Quem quiser pode abrir uma conta pessoal no app do Mercado Pago para pagar, transferir e guardar dinheiro.</p></div>
+      <div class="card reveal"><div class="ico ic-r"><i class="fa-solid fa-triangle-exclamation"></i></div><h3>Caiu em golpe?</h3><p>Reporte imediatamente pelos canais oficiais e procure a loja onde fez a compra.</p></div>
+    </div>
+
+    <div class="grid g3" style="margin-top:20px">
+      <a class="card reveal" data-link="reportar" target="_blank" rel="noopener"><div class="ico ic-r"><i class="fa-solid fa-user-secret"></i></div><h3>Acho que estão usando minha conta</h3><p>Abra um relato de uso indevido no site oficial.</p></a>
+      <a class="card reveal" data-link="roubo" target="_blank" rel="noopener"><div class="ico ic-r"><i class="fa-solid fa-mobile-screen"></i></div><h3>Fui roubado(a)</h3><p>Bloqueie o acesso à conta e registre a ocorrência.</p></a>
+      <a class="card reveal" data-link="seguranca" target="_blank" rel="noopener"><div class="ico ic-g"><i class="fa-solid fa-shield-heart"></i></div><h3>Dicas de segurança</h3><p>Guia oficial do Mercado Pago para usar a conta com segurança.</p></a>
+    </div>
+
+    <div class="share reveal">
+      <i class="fa-solid fa-circle-info" style="color:var(--blue);font-size:22px"></i>
+      <p>O gestor pode copiar este resumo para repassar às lojas (cartaz no caixa, WhatsApp da loja ou redes sociais). <b>Não inclui taxas nem condições comerciais.</b></p>
+      <button class="btn btn-b" id="copyPF" style="padding:11px 18px;font-size:14px"><i class="fa-regular fa-copy"></i> Copiar orientações</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logos md"><span class="logo-feb" role="img" aria-label="FEBRAMAT"></span><span class="logo-sep"></span><span class="logo-mp" role="img" aria-label="Mercado Pago"></span></div>
+        <p style="margin-top:14px;max-width:380px">Federação Brasileira das Redes Associativistas de Materiais de Construção. Portal de Soluções da parceria FEBRAMAT &amp; Mercado Pago.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul><li><a href="#gestor">Gestor da Rede</a></li><li><a href="#suporte">Canais de suporte</a></li><li><a href="#condicoes">Condições &amp; SLA</a></li><li><a href="#faq">Central de Conhecimento</a></li></ul>
+      </div>
+      <div>
+        <h4>Links oficiais</h4>
+        <ul><li><a data-link="drive" target="_blank" rel="noopener">Pasta oficial no Drive</a></li><li><a data-link="painel" target="_blank" rel="noopener">Mercado Pago</a></li><li><a data-link="ajuda" target="_blank" rel="noopener">Central de Ajuda MP</a></li><li><a data-link="ouvidoria" target="_blank" rel="noopener">Ouvidoria MP</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 FEBRAMAT &amp; Mercado Pago · Todos os direitos reservados.</span>
+      <span><i class="fa-solid fa-lock"></i> Informações de uso exclusivo das Redes associadas. Proibido o compartilhamento das condições comerciais.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO — edite aqui contatos e links
+   ========================================================= */
+const CONFIG = {
+  execNome:  "Leonardo Buttes",
+  execCargo: "Gerente de Relacionamento · Aquisição Big Sellers",
+  execFone:  "(51) 98931-6333",
+  execEmail: "leonardo.buttes@mercadopago.com.br",
+  // E-mails que vão em cópia (CC) nas solicitações de credenciamento:
+  ccContatos: [
+    {nome:"Joel Schmidt", cargo:"Presidente FEBRAMAT", email:"joelschmidt83@gmail.com"},
+    {nome:"Marcio Santos", cargo:"Consultor de Negócios FEBRAMAT", email:"mluisdossantos1604@gmail.com"},
+    {nome:"Elisangela Morales", cargo:"Depto. Administrativo FEBRAMAT", email:"administrativo@febramat.com.br"},
+    {nome:"Leonardo Buttes", cargo:"Gerente Mercado Pago", email:"leonardo.buttes@mercadopago.com.br"}
+  ]
+};
+
+const LINKS = {
+  drive:     "https://drive.google.com/drive/folders/1vjGi4eTUuQ65UWx-n4N4aEl2N8WfCH8A",
+  painel:    "https://www.mercadopago.com.br/",
+  form:      "https://docs.google.com/forms/d/16asXZ9cqPKGOfzXt4wEiczIKSdwpkZsu3qk_648Pfjw/viewform",
+  ajuda:     "https://www.mercadopago.com.br/ajuda",
+  canais:    "https://www.mercadopago.com.br/sac-pin/public-info",
+  ouvidoria: "https://www.mercadopago.com.br/ajuda/4111",
+  reportar:  "https://www.mercadopago.com.br/ato-complaint/classifier?origin=SECURITY_HELP_MENU",
+  roubo:     "https://www.mercadopago.com.br/ato-complaint/classifier?origin=SECURITY_HELP_MENU",
+  seguranca: "https://www.mercadopago.com.br/seguranca?origin=SECURITY_HELP_MENU",
+  segConfig: "https://www.mercadopago.com.br/pampa/security-settings",
+  alertas:   "https://www.mercadopago.com.br/security-alerts/list",
+  devs:      "https://www.mercadopago.com.br/developers/pt",
+  play:      "https://play.google.com/store/apps/details?id=com.mercadopago.wallet",
+  apple:     "https://apps.apple.com/br/app/mercado-pago-banco-digital/id925436649",
+  tel0800:   "tel:08006377246",
+  whatsSup:  "https://wa.me/5511992467725"
+};
+const onlyDigits = s => s.replace(/\D/g,"");
+LINKS.execTel   = "tel:+55" + onlyDigits(CONFIG.execFone);
+LINKS.execWhats = "https://wa.me/55" + onlyDigits(CONFIG.execFone);
+LINKS.execMail  = "mailto:" + CONFIG.execEmail;
+LINKS.mailAdesao = "mailto:" + CONFIG.execEmail
+  + "?cc=" + encodeURIComponent(CONFIG.ccContatos.map(c=>c.email).filter(e=>e!==CONFIG.execEmail).join(","))
+  + "&subject=" + encodeURIComponent("[FEBRAMAT × Mercado Pago] Credenciamento – Rede ___ – Loja ___")
+  + "&body=" + encodeURIComponent("Olá, Leonardo.\n\nSolicito o credenciamento da loja abaixo na condição FEBRAMAT × Mercado Pago:\n\nRede associada: \nRazão social: \nCNPJ(s): \nEndereço: \nResponsável legal (nome/CPF): \nContato na loja (telefone/e-mail): \nEquipamentos: ___ Point Smart 2 | ___ PinPad Gertec (TEF)\n\nFormulário de adesão já preenchido: ( ) sim ( ) não\n\nAtenciosamente,\n");
+
+document.querySelectorAll("[data-link]").forEach(a=>{ const k=a.dataset.link; if(LINKS[k]) a.href=LINKS[k]; });
+document.querySelectorAll("[data-cfg]").forEach(el=>{ const k=el.dataset.cfg; if(CONFIG[k]) el.textContent=CONFIG[k]; });
+document.getElementById("execInitials").textContent = CONFIG.execNome.split(" ").map(p=>p[0]).slice(0,2).join("").toUpperCase();
+document.querySelector("[data-cc]").innerHTML = CONFIG.ccContatos.map(c=>`<span class="ccp"><b>${c.nome}</b> · ${c.cargo}<br><a href="mailto:${c.email}">${c.email}</a></span>`).join("");
+
+
+
+/* =========================================================
+   MODAL DE CONFIDENCIALIDADE
+   ========================================================= */
+const gate=document.getElementById("gate"), chk=document.getElementById("gateChk"), gbtn=document.getElementById("gateBtn");
+function store(get,val){ try{ return get ? sessionStorage.getItem("febramatMP_ok") : sessionStorage.setItem("febramatMP_ok",val); }catch(e){ return null; } }
+if(store(true)==="1"){ gate.classList.add("hide"); document.body.classList.remove("locked"); }
+chk.addEventListener("change",()=>gbtn.disabled=!chk.checked);
+gbtn.addEventListener("click",()=>{ store(false,"1"); gate.classList.add("hide"); document.body.classList.remove("locked"); });
+
+/* =========================================================
+   MENU, SCROLL E ANIMAÇÕES
+   ========================================================= */
+const menu=document.getElementById("menu");
+document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
+const totop=document.getElementById("totop");
+totop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+const secs=[...document.querySelectorAll("section[id]")];
+window.addEventListener("scroll",()=>{
+  totop.classList.toggle("show",scrollY>600);
+  let cur=""; secs.forEach(s=>{ if(scrollY>=s.offsetTop-120) cur=s.id; });
+  menu.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));
+},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2400); }
+
+/* =========================================================
+   TABELAS DE TAXAS (fonte: Precificação FEBRAMAT – D+0)
+   null = não se aplica
+   ========================================================= */
+const BANDEIRAS=["Master","Visa","Elo","Hiper","Amex"];
+const RATES={
+  point:{ label:"Point / TEF", rows:{
+    "Débito/Pré-pago":[0.84,0.84,0.99,null,null],
+    "1x":[2.99,2.99,3.19,2.07,4.41],"2x":[3.87,3.87,3.97,2.11,4.70],"3x":[4.53,4.53,4.63,2.77,5.36],
+    "4x":[5.07,5.07,5.17,3.31,5.90],"5x":[5.63,5.63,5.73,3.87,6.46],"6x":[6.20,6.20,6.30,4.44,7.03],
+    "7x":[6.97,6.97,7.23,5.25,7.94],"8x":[7.62,7.62,7.88,5.90,8.59],"9x":[8.26,8.26,8.52,6.54,9.23],
+    "10x":[8.91,8.91,9.17,7.19,9.88],"11x":[9.54,9.54,9.80,7.82,10.51],"12x":[10.17,10.17,10.43,8.45,11.14],
+    "13x":[11.36,11.36,11.96,9.17,12.16],"14x":[11.98,11.98,12.58,9.79,12.78],"15x":[12.59,12.59,13.19,10.40,13.39],
+    "16x":[13.19,13.19,13.79,11.00,13.99],"17x":[13.70,13.70,14.30,11.51,14.50],"18x":[14.29,14.29,14.89,12.10,15.09]
+  }},
+  link:{ label:"Link de Pagamento/E-commerce", rows:{
+    "1x / Pré-pago":[3.05,3.05,3.99,2.09,4.41],"2x":[4.06,4.06,4.16,2.20,4.89],"3x":[4.63,4.63,4.73,2.77,5.46],
+    "4x":[5.17,5.17,5.27,3.31,6.00],"5x":[5.83,5.83,5.93,3.97,6.66],"6x":[6.50,6.50,6.60,4.64,7.33],
+    "7x":[7.07,7.07,7.23,5.25,7.94],"8x":[7.72,7.72,7.88,5.90,8.59],"9x":[8.36,8.36,8.52,6.54,9.23],
+    "10x":[9.01,9.01,9.17,7.19,9.88],"11x":[9.64,9.64,9.80,7.82,10.51],"12x":[10.27,10.27,10.43,8.45,11.14]
+  }}
+};
+const PIX=0.10;
+const pct=v=>v==null?"–":v.toFixed(2).replace(".",",")+"%";
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=s=>{ s=String(s).trim(); if(s.includes(",")) s=s.replace(/\./g,"").replace(",","."); const n=parseFloat(s); return isNaN(n)?0:n; };
+
+function renderTable(k){
+  const t=RATES[k];
+  let h="<thead><tr><th>Taxas finais · "+t.label+"</th>"+BANDEIRAS.map(b=>"<th>"+b+"</th>").join("")+"</tr></thead><tbody>";
+  if(k==="link") h+="<tr><th>Débito</th>"+BANDEIRAS.map(()=>"<td class='na'>Não se aplica</td>").join("")+"</tr>";
+  for(const [p,vals] of Object.entries(t.rows)){
+    h+="<tr"+(p.startsWith("Débito")?" class='deb'":"")+"><th>"+p+"</th>"+vals.map(v=>v==null?"<td class='na'>Não se aplica</td>":"<td>"+pct(v)+"</td>").join("")+"</tr>";
+  }
+  document.getElementById("rateTable").innerHTML=h+"</tbody>";
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); renderTable(b.dataset.tab);
+});
+renderTable("point");
+
+/* ---------- Simulador de venda ---------- */
+const sv=document.getElementById("sv"), sm=document.getElementById("sm"), sb=document.getElementById("sb"), sp=document.getElementById("sp");
+sb.innerHTML=BANDEIRAS.map((b,i)=>`<option value="${i}">${b}</option>`).join("");
+function fillParcelas(){
+  const m=sm.value;
+  sb.disabled=sp.disabled=(m==="pix");
+  if(m==="pix"){ sp.innerHTML="<option>À vista</option>"; return; }
+  const keep=sp.value;
+  sp.innerHTML=Object.keys(RATES[m].rows).map(k=>`<option>${k}</option>`).join("");
+  if([...sp.options].some(o=>o.value===keep)) sp.value=keep;
+}
+function simVenda(){
+  const v=num(sv.value), m=sm.value; let tx, obs="";
+  if(m==="pix"){ tx=PIX; obs="Pix na máquina: confirmação e recebimento na hora."; }
+  else { tx=RATES[m].rows[sp.value][+sb.value]; if(tx==null) obs="Esta bandeira não aceita esta forma de pagamento."; else obs="Recebimento D+0 (na hora)."; }
+  if(tx==null){ ["sTx","sCusto","sLiq"].forEach(id=>document.getElementById(id).textContent="–"); document.getElementById("sObs").textContent=obs; return; }
+  const c=v*tx/100;
+  document.getElementById("sTx").textContent=pct(tx);
+  document.getElementById("sCusto").textContent=brl(c);
+  document.getElementById("sLiq").textContent=brl(v-c);
+  document.getElementById("sObs").textContent=obs;
+}
+sm.onchange=()=>{fillParcelas();simVenda();};
+[sv,sb,sp].forEach(e=>e.addEventListener("input",simVenda));
+sv.addEventListener("blur",()=>{ sv.value=num(sv.value).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); });
+fillParcelas(); simVenda();
+
+/* ---------- Calculadora de economia ---------- */
+const ep=document.getElementById("ep");
+ep.innerHTML=Array.from({length:11},(_,i)=>i+2).map(n=>`<option value="${n}x"${n===4?" selected":""}>${n}x</option>`).join("");
+function calcEco(){
+  const fat=num(document.getElementById("ef").value), atual=num(document.getElementById("ea").value);
+  const m=[1,2,3,4].map(i=>Math.max(0,+document.getElementById("m"+i).value||0));
+  const tot=m.reduce((a,b)=>a+b,0);
+  document.getElementById("eWarn").textContent = tot!==100 ? `O mix soma ${tot}%. Os valores foram ajustados proporcionalmente para 100%.` : "";
+  const w=m.map(x=>tot>0?x/tot:0);
+  const r=RATES.point.rows; // Master/Visa = índice 0
+  const med = w[0]*r["Débito/Pré-pago"][0] + w[1]*r["1x"][0] + w[2]*r[ep.value][0] + w[3]*PIX;
+  const cAtual=fat*atual/100, cNovo=fat*med/100, eco=(cAtual-cNovo)*12;
+  document.getElementById("eAtual").textContent=brl(cAtual);
+  document.getElementById("eNovo").textContent=brl(cNovo);
+  document.getElementById("eMed").textContent=pct(med);
+  const el=document.getElementById("eAno"); el.textContent=(eco<0?"– ":"")+brl(Math.abs(eco)); el.classList.toggle("neg",eco<0);
+}
+["ef","ea","m1","m2","m3","m4","ep"].forEach(id=>document.getElementById(id).addEventListener("input",calcEco));
+["ef","ea"].forEach(id=>{ const e=document.getElementById(id); e.addEventListener("blur",()=>{ e.value=num(e.value).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }); });
+calcEco();
+
+
+/* =========================================================
+   IMPRESSÃO (Termo de Adesão e tabela de repasse)
+   ========================================================= */
+function printHTML(html){
+  const pa=document.getElementById("printArea"); pa.innerHTML=html;
+  document.body.classList.add("printing");
+  const done=()=>{ document.body.classList.remove("printing"); window.removeEventListener("afterprint",done); };
+  window.addEventListener("afterprint",done);
+  setTimeout(()=>window.print(),60);
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fld=(id,w)=>{ const v=(document.getElementById(id).value||"").trim(); return v?`<b>${esc(v)}</b>`:`<span class="ln" style="min-width:${w||160}px">&nbsp;</span>`; };
+
+/* ---------- Termo de Adesão ---------- */
+document.getElementById("btnTermo").onclick=()=>{
+  printHTML(`
+  <h1>Termo de Adesão ao Contrato de Prestação de Serviços de Processamento de Pagamento</h1>
+  <div class="ctr">Celebrado entre Mercado Pago e FEBRAMAT</div>
+  <p>De um lado, ${fld("tRazao",260)}, pessoa jurídica de direito privado, inscrita no CNPJ/MF sob o nº ${fld("tCnpj",170)}, com sede em ${fld("tSede",300)}, neste ato representada por ${fld("tRep",220)}, portador do CPF nº ${fld("tCpf",150)} ("ADERENTE"), integrante da Rede associativa ${fld("tRede",180)} filiada à Federação Brasileira das Redes Associativistas de Materiais de Construção ("FEBRAMAT"), por meio deste Termo de Adesão ("Termo"), declara aderir, de forma expressa, irrevogável e incondicional, ao Contrato de Prestação de Serviços de Processamento de Pagamentos celebrado entre a FEBRAMAT e o MERCADO PAGO INSTITUIÇÃO DE PAGAMENTO LTDA., sociedade empresária limitada, com sede no município de Osasco, Estado de São Paulo, na Avenida das Nações Unidas, nº 3.003, Parte E, CEP 06233-903, inscrita no CNPJ sob o nº 10.573.521/0001-91 ("MERCADO PAGO"), bem como aos respectivos Anexos e aos Termos e Condições de Uso do MERCADO PAGO (em conjunto, "Contrato Master").</p>
+  <p>CONSIDERANDO que a FEBRAMAT e o MERCADO PAGO celebraram o Contrato de Prestação de Serviços de Processamento de Pagamentos ("Contrato Master"), que disciplina as condições comerciais especiais aplicáveis às Empresas Associadas, e que, nos termos da Cláusula 2.1.1. daquele instrumento, a fruição dessas condições está condicionada à formal adesão de cada Empresa Associada, as Partes firmam o presente Termo de Adesão ("Termo"), que se regerá pelas cláusulas seguintes:</p>
+  <h4>1. Objeto</h4>
+  <p>1.1. Ao aderir a este Termo a ADERENTE, na qualidade de Empresa Associada, declara a sua intenção de contratar Serviços de processamento de pagamento do Mercado Pago vinculado ao Contrato Master e reconhece ter lido, compreendido e aceitado os Termos e Condições de Uso disponível no site do Mercado Pago aplicáveis aos serviços contratados (“Termos e Condições de Uso”), bem como a Declaração de Privacidade, os quais passam a fazer parte integrante e indissolúvel deste Contrato durante toda a sua vigência. Termos iniciados em letra maiúscula sem definição neste Contrato terão o significado a eles atribuído nos Termos e Condições de Uso.</p>
+  <h4>2. Aceite e Vinculação</h4>
+  <p>2.1. A adesão gera vínculo direto e exclusivo entre a ADERENTE e o MERCADO PAGO, respondendo a ADERENTE, com seu próprio CNPJ, por todas as obrigações decorrentes da prestação dos Serviços, nos termos do Contrato Master e dos Termos e Condições de Uso do MERCADO PAGO.</p>
+  <h4>3. Autorização para Retenção, Bloqueio de Recebíveis e Reserva Financeira</h4>
+  <p>3.1. A ADERENTE autoriza, de forma expressa e irrevogável, o MERCADO PAGO a reter ou bloquear sua agenda de recebíveis e a constituir reserva financeira sobre os valores transacionados, sempre que verificada inadimplência, índice de chargeback ou fraude acima dos parâmetros de risco, uso irregular da plataforma, ou desligamento da Rede associativa da FEBRAMAT, nos termos e limites do Contrato Master.</p>
+  <h4>4. Vigência e Desligamento</h4>
+  <p>4.1. Este Termo vigora enquanto a ADERENTE mantiver a condição de Empresa Associada apta e utilizar os Serviços do MERCADO PAGO. O desligamento da Rede associativa da FEBRAMAT importa a perda automática das condições comerciais especiais, sem prejuízo das obrigações já constituídas e das autorizações previstas na Cláusula 3 quanto a obrigações pendentes ou contingentes.</p>
+  <h4>5. Forma de Aceite</h4>
+  <p>5.1. O presente Termo será aceito pela ADERENTE exclusivamente mediante assinatura eletrônica, com validade jurídica plena para todos os fins de direito, inclusive probatórios.</p>
+  <h4>6. Disposições Gerais</h4>
+  <p>6.1. Este Termo integra o Contrato Master, prevalecendo sobre este exclusivamente quanto às condições especificamente aplicáveis à ADERENTE. A tolerância quanto ao eventual descumprimento de obrigações aqui previstas não implicará novação ou renúncia de direitos.</p>
+  <h4>7. Foro</h4>
+  <p>7.1. Fica eleito o foro da Comarca de São Paulo, Estado de São Paulo, com renúncia a qualquer outro, por mais privilegiado que seja.</p>
+  <p style="margin-top:14px">E, por estar de acordo, a ADERENTE firma o presente Termo de Adesão por meio de assinatura eletrônica.</p>
+  <p>Data de assinatura para fins contratuais: São Paulo, <span class="ln" style="min-width:40px">&nbsp;</span> de <span class="ln" style="min-width:110px">&nbsp;</span> de <span class="ln" style="min-width:60px">&nbsp;</span></p>
+  <div class="sig"><div></div>EMPRESA</div>`);
+};
+function waTermo(){
+  const g=id=>(document.getElementById(id).value||"").trim()||"___";
+  const msg=`Olá, Leonardo! Segue o Termo de Adesão FEBRAMAT × Mercado Pago assinado eletronicamente.\n\nLoja: ${g("tRazao")}\nCNPJ: ${g("tCnpj")}\nRede: ${g("tRede")}\nResponsável: ${g("tRep")}\n\n(Anexo o PDF do termo assinado nesta conversa.)`;
+  document.getElementById("btnTermoWa").href=LINKS.execWhats+"?text="+encodeURIComponent(msg);
+}
+["tRazao","tCnpj","tRede","tRep"].forEach(id=>document.getElementById(id).addEventListener("input",waTermo)); waTermo();
+
+/* ---------- Repasse de juros ao cliente (Visa & Master) ---------- */
+function repRows(){
+  const m=document.getElementById("rm").value, rows=[];
+  if(m==="point"){ rows.push(["Pix na máquina",PIX,1]); rows.push(["Débito",RATES.point.rows["Débito/Pré-pago"][0],1]); }
+  for(const [k,v] of Object.entries(RATES[m].rows)){ if(k.startsWith("Débito")) continue; const n=parseInt(k)||1; rows.push([(n===1?"Crédito à vista (1x)":"Crédito "+n+"x"),v[0],n]); }
+  return rows;
+}
+function calcRep(){
+  const V=num(document.getElementById("rv").value); let html="";
+  repRows().forEach(([nome,tx,n])=>{
+    const fat=1/(1-tx/100), cobrar=V*fat, parc=cobrar/n, acr=cobrar-V, liq=V*(1-tx/100);
+    html+=`<tr><td>${nome}</td><td>${pct(tx)}</td><td>${fat.toFixed(4).replace(".",",")}</td><td class="c">${brl(cobrar)}</td><td>${n>1?n+"x de "+brl(parc):brl(parc)}</td><td class="ac">+ ${brl(acr)} (${(acr/V*100).toFixed(2).replace(".",",")}%)</td><td>${brl(liq)}</td></tr>`;
+  });
+  document.getElementById("rBody").innerHTML=html;
+  return html;
+}
+document.getElementById("rv").addEventListener("input",calcRep);
+document.getElementById("rv").addEventListener("blur",e=>{ e.target.value=num(e.target.value).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); });
+document.getElementById("rm").addEventListener("change",calcRep);
+calcRep();
+document.getElementById("rPrint").onclick=()=>{
+  const rows=calcRep(), V=num(document.getElementById("rv").value), m=document.getElementById("rm");
+  printHTML(`<div class="rh"><b style="font-size:14pt">Tabela de repasse de juros ao cliente · Visa &amp; Master</b><span>FEBRAMAT × Mercado Pago</span></div>
+  <p style="font-family:Arial,sans-serif">Modalidade: <b>${m.options[m.selectedIndex].text}</b> · Valor que a loja recebe: <b>${brl(V)}</b></p>
+  <table><thead><tr><th>Forma de pagamento</th><th>Taxa final</th><th>Fator</th><th>Cobrar do cliente</th><th>Valor da parcela</th><th>Acréscimo ao cliente</th><th>Sem repasse, a loja recebe</th></tr></thead><tbody>${rows}</tbody></table>
+  <p style="font-family:Arial,sans-serif;font-size:9pt;margin-top:10px">Taxas finais Visa e Master com recebimento D+0 da condição FEBRAMAT × Mercado Pago. Fator = 1 ÷ (1 − taxa). Valores ilustrativos; confira na maquininha antes de concluir a venda.</p>`);
+};
+
+/* =========================================================
+   FAQ (accordion + filtro + busca)
+   ========================================================= */
+const items=[...document.querySelectorAll(".acc-item")];
+items.forEach(it=>{
+  it.querySelector(".acc-btn").addEventListener("click",()=>{
+    const open=it.classList.contains("open");
+    items.forEach(o=>{ o.classList.remove("open"); o.querySelector(".acc-body").style.maxHeight=null; });
+    if(!open){ it.classList.add("open"); const b=it.querySelector(".acc-body"); b.style.maxHeight=b.scrollHeight+"px"; }
+  });
+});
+let fCat="all";
+function filterFaq(){
+  const q=document.getElementById("faqQ").value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  let n=0;
+  items.forEach(it=>{
+    const txt=it.textContent.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+    const ok=(fCat==="all"||it.dataset.cat.split(" ").includes(fCat)) && (!q||txt.includes(q));
+    it.style.display=ok?"":"none"; if(ok) n++;
+  });
+  document.getElementById("faqEmpty").style.display=n?"none":"block";
+}
+document.querySelectorAll("#faqFilter button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#faqFilter button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); fCat=b.dataset.f; filterFaq();
+});
+document.getElementById("faqQ").addEventListener("input",filterFaq);
+
+/* =========================================================
+   COPIAR ORIENTAÇÕES PARA O CLIENTE PF
+   ========================================================= */
+document.getElementById("copyPF").onclick=()=>{
+  const txt=`🔒 COMPRE COM SEGURANÇA – pagamentos Mercado Pago
+
+O Mercado Pago NUNCA pede:
+❌ senhas, códigos, número de cartão ou dados pessoais
+❌ que você baixe aplicativos ou arquivos de terceiros
+❌ selfie ou biometria por chamada de vídeo
+❌ que você faça transações durante uma ligação
+
+Na hora de pagar:
+✅ Confira o valor na tela da máquina
+✅ No Pix, confirme o nome da loja no app do seu banco
+✅ Link de pagamento: só pelo contato oficial da loja, com endereço mercadopago.com.br
+✅ Peça o comprovante e a nota fiscal
+
+Caiu em golpe? Reporte em: ${LINKS.reportar}
+Dicas oficiais: ${LINKS.seguranca}`;
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>toast("Orientações copiadas!")).catch(()=>{
+    const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); toast("Orientações copiadas!");}catch(e){} ta.remove();
+  });
+};
+</script>
+</body>
+</html>
